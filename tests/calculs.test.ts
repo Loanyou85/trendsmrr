@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { clientsPour, simuler, seuilDePerte, recommander } from "../src/lib/calculs.ts";
 import { STRATEGIES } from "../src/lib/strategies.ts";
-import { promptsPour } from "../src/lib/prompts.ts";
+import { promptCreation } from "../src/lib/prompt-creation.ts";
 import { IDEES, ideeDe, ideesPour, projetDepuis } from "../src/lib/idees.ts";
 import { ACTIVITES, PASSIONS, validerReponses } from "../src/lib/projet.ts";
 import { PALIERS } from "../src/lib/paliers.ts";
@@ -57,25 +57,19 @@ test("clients nécessaires pour un objectif", () => {
   assert.equal(clientsPour(1000, 19), 53);
   assert.equal(clientsPour(1000, 0), null);
 });
-test("prompts : un seul offert, le projet y figure", () => {
-  const p = promptsPour({ offre: "Devis express", cible: "électriciens", etape: "produit", canal: "ecrit", prix: 19, clients: 0, heures: 5 });
-  assert.deepEqual(p.map((x) => x.libre), [true, false, false, false, false]);
-  assert.ok(p.every((x) => x.texte.includes("Devis express") && x.texte.includes("électriciens")));
-});
 test("questionnaire : les réponses du navigateur sont nettoyées", () => {
   const r = validerReponses({ prenom: "  Ana  ", age: "20", activite: "etudes", manque: "idee,temps,<x>", passion: "sport", heures: "15", objectif: 100000, reves: "", blocage: "zzz" })!;
   assert.equal(r.prenom, "Ana"); assert.deepEqual(r.manque, ["idee", "temps"]); assert.equal(r.heures, 15); assert.equal(r.objectif, 100000); assert.equal(r.blocage, "");
   assert.equal(validerReponses({ passion: "inconnu" }), null); assert.equal(validerReponses("x"), null);
   assert.deepEqual(validerReponses(r), r); assert.ok(ACTIVITES.length > 2);
 });
-test("idées : trois par univers, et un prompt de création payant pour chacune", () => {
+test("idées : trois par univers, et un seul prompt complet pour chacune", () => {
   assert.equal(new Set(IDEES.map((i) => i.id)).size, IDEES.length);
   for (const p of PASSIONS) for (const heures of [8, 45]) assert.equal(ideesPour({ passion: p.v, heures }).length, 3);
   for (const i of IDEES) {
-    assert.ok(i.nom.length <= 120 && i.cible.length <= 120 && i.fonctions.length >= 4);
-    const r = validerReponses({ passion: i.passion, objectif: 5000, heures: 8 })!, [premier, ...suite] = promptsPour(projetDepuis(ideeDe(i.id)!, r));
-    assert.equal(premier.id, "creation"); assert.equal(premier.libre, false); assert.equal(suite.length, 5);
-    for (const f of i.fonctions) assert.ok(premier.texte.includes(f));
-    assert.ok(!/undefined|null|NaN/.test(premier.texte));
+    const r = validerReponses({ passion: i.passion, objectif: 5000, heures: 8 })!, p = projetDepuis(ideeDe(i.id)!, r), texte = promptCreation(i);
+    assert.equal(p.idee, i.id); assert.equal(p.prix, i.prix);
+    for (const x of [i.nom, i.cible, i.probleme, i.accroche, `${i.prix * 10} € par an`, ...i.fonctions, "# Page de vente", "# Premier pas", "# Paiement", "# Mesure"]) assert.ok(texte.includes(x), x);
+    assert.ok(!/undefined|null|NaN/.test(texte));
   }
 });

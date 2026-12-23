@@ -8,9 +8,9 @@ import { PALIERS } from "@/lib/paliers";
 import { STRATEGIES } from "@/lib/strategies";
 import { OFFRES, prixDe } from "@/lib/tarifs";
 
-const TARIF = `Le questionnaire, ta première idée, un prompt de page de vente, le premier palier, le suivi de tes chiffres et ${STRATEGIES.filter((s) => s.libre).length} stratégies complètes sont gratuits. L'accès complet coûte ${OFFRES.map((o) => `${prixAffiche(prixDe(o)!)} pour ${o.nom}`).join(", ")}.`;
+const TARIF = `Le questionnaire, ta première idée, le premier palier, le suivi de tes chiffres et ${STRATEGIES.filter((s) => s.libre).length} stratégies complètes sont gratuits. L'accès complet coûte ${OFFRES.map((o) => `${prixAffiche(prixDe(o)!)} pour ${o.nom}`).join(", ")}.`;
 const QUESTIONS = [
-  ["Il faut savoir coder ?", "Non. Tu colles un prompt dans un outil comme Lovable, Cursor ou Claude Code, et l'IA écrit le code. Tu testes chaque étape avant de passer à la suivante."],
+  ["Il faut savoir coder ?", "Non. Tu colles un prompt dans un outil comme Lovable, Cursor ou Claude Code, et l'IA écrit le code. Si elle s'arrête en route, tu écris « continue »."],
   ["Et si je n'ai aucune idée ?", "C'est le point de départ. Tes réponses servent à choisir trois idées de SaaS : à qui elles servent, à quel prix et où trouver les premiers clients."],
   ["C'est payant ?", TARIF],
   ["Il y a d'autres frais ?", "Oui, à part de TrendsMRR. L'outil d'IA qui construit ton SaaS a son propre tarif, un nom de domaine se paie à l'année, et Stripe prend une commission sur tes ventes."],
@@ -40,7 +40,7 @@ export default function Accueil() {
         <div className="titre-centre"><h2>De « je ne sais pas quoi lancer » à ton app en ligne</h2></div>
         <ol className="trajet">
           <li><SceneReponse /><h3>On trouve ton idée</h3><p>Une question par écran, presque rien à écrire. Trois SaaS sortent de tes réponses.</p></li>
-          <li><SceneTaches /><h3>L&apos;IA le construit</h3><p>Tu colles ton prompt. Il décrit tout : les pages, les données, le paiement.</p></li>
+          <li><SceneTaches /><h3>L&apos;IA le construit</h3><p>Un seul prompt à coller. Tout est dedans : l&apos;app, la page de vente, le paiement.</p></li>
           <li><SceneChiffres /><h3>Tu trouves tes clients</h3><p>{STRATEGIES.length} stratégies prêtes, et Kylian, ton coach IA, pour savoir quoi faire ensuite.</p></li>
         </ol>
       </section>

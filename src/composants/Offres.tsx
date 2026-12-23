@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { euros, prixAffiche } from "@/lib/calculs";
 import { CLE_PROJET } from "@/lib/projet";
-import { economie, enVente, lienPaiement, OFFRES, parJour, prixDe } from "@/lib/tarifs";
+import { economie, enVente, lienPaiement, MENTION_TVA, OFFRES, parJour, prixDe } from "@/lib/tarifs";
 import { Coche, Fleche, Verrou } from "./Icones";
 
 export type Moi = { id: string; email: string; abonne: boolean } | null;
@@ -36,7 +36,7 @@ export function Offres({ moi, inclus }: { moi: Moi; inclus: string[] }) {
         </label>; })}
       </fieldset>
       <ul className="inclus">{inclus.map((t) => <li key={t}><Coche />{t}</li>)}</ul>
-      <p className="doux petit">{prixAffiche(prix)} TTC débités en une fois. L&apos;abonnement se renouvelle au même prix {o.mois === 1 ? "chaque mois" : `tous les ${o.mois} mois`}, jusqu&apos;à ce que tu l&apos;arrêtes. Ça se fait en ligne, et tu gardes l&apos;accès jusqu&apos;à la fin de la période payée. Réductions calculées par rapport au prix mensuel. <Link href="/conditions">Conditions de vente</Link></p>
+      <p className="doux petit">{prixAffiche(prix)} débités en une fois. {MENTION_TVA}. L&apos;abonnement se renouvelle au même prix {o.mois === 1 ? "chaque mois" : `tous les ${o.mois} mois`}, jusqu&apos;à ce que tu l&apos;arrêtes. Ça se fait en ligne, et tu gardes l&apos;accès jusqu&apos;à la fin de la période payée. Réductions calculées par rapport au prix mensuel. <Link href="/conditions">Conditions de vente</Link></p>
       <div className="action">
         {!enVente(o) ? <button className="bouton blanc large" disabled>Paiement bientôt ouvert</button>
           : moi ? <a className="bouton blanc large" href={lienPaiement(o.lien!, moi.id, moi.email)}>Débloquer pour {prixAffiche(prix)} <Fleche /></a>

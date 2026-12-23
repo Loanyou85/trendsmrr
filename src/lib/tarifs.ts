@@ -1,5 +1,5 @@
 /**
- * Tarifs TTC en euros. Règle : tarif public de FirstMRR moins 1 €.
+ * Prix payés par le client, en euros. Le vendeur ne facture pas de TVA. Règle : tarif public de FirstMRR moins 1 €.
  * `reference` = montant relevé chez FirstMRR. Tant qu'il vaut null, l'offre n'est pas en vente
  * et le site l'indique : on n'affiche jamais un prix supposé.
  * `lien` = lien de paiement Stripe (public par nature).
@@ -18,6 +18,8 @@ export const RECHARGES: { credits: 200 | 450 | 1000; reference: number; lien: st
   { credits: 450, reference: 20, lien: null },
   { credits: 1000, reference: 40, lien: null },
 ];
+/** Mention obligatoire tant que le vendeur est en franchise de TVA. */
+export const MENTION_TVA = "TVA non applicable, article 293 B du CGI";
 /** Page Stripe où l'abonné change de carte, télécharge ses factures ou résilie. */
 export const PORTAIL: string | null = null;
 

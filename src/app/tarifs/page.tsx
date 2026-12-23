@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Débloquer mon plan", description: "
 export default async function Tarifs() {
   const moi = await membre();
   return <Tunnel><Offres moi={moi && { id: moi.id, email: moi.email, abonne: moi.abonne }} inclus={[
-    "3 idées de SaaS choisies avec tes réponses", "Le prompt complet qui crée ton SaaS, et 5 autres pour la suite", `${STRATEGIES.length} stratégies marketing avec le message à copier`,
+    "3 idées de SaaS choisies avec tes réponses", "Un seul prompt qui crée tout : l'app, la page de vente, le paiement", `${STRATEGIES.length} stratégies marketing avec le message à copier`,
     `${PALIERS.length} paliers, ${PALIERS.flatMap((p) => p.taches).length} tâches, un labo de prix`, "Kylian, ton coach IA : 250 messages par mois",
   ]} /></Tunnel>;
 }

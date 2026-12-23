@@ -94,7 +94,7 @@ export function Diagnostic() {
   const blocs: Bloc[] = [
     { pense: "Je relis tes réponses…", encours: "J'écris ton point de départ", fait: "Tes réponses sont relues", lignes: [["objectif :", `${euros(objectif)} par mois`], ["temps :", `${(de(HEURES, r.heures)?.t ?? "").toLowerCase()} par semaine`], ["univers :", (passion?.t ?? "").toLowerCase()]] },
     { pense: "Je cherche les idées qui te vont…", encours: "Je choisis tes 3 idées", fait: "Tes 3 idées sont choisies", lignes: [["idées :", "3 SaaS à créer"], ["ordre :", Number(r.heures) < 20 ? "la plus simple d'abord" : "la plus demandée d'abord"]] },
-    { pense: "J'écris le prompt de ton SaaS…", encours: "J'écris le prompt", fait: "Le prompt de ton SaaS est écrit", lignes: [["pages :", "accueil, connexion, app, compte"], ["paiement :", "abonnement par carte"], ["données :", "chaque compte est séparé"]] },
+    { pense: "J'écris le prompt de ton SaaS…", encours: "J'écris le prompt", fait: "Le prompt de ton SaaS est écrit", lignes: [["pages :", "vente, connexion, app, compte"], ["paiement :", "abonnement par carte"], ["format :", "un seul texte à coller"]] },
     { pense: "Je cherche où trouver tes premiers clients…", encours: "Je note les bons endroits", fait: "Tes clients sont localisés", lignes: [["où :", passion?.lieux ?? ""]] },
     { pense: "Je découpe ton objectif en étapes…", encours: "Je trace ton chemin", fait: "Ton chemin est tracé", lignes: [["départ :", "0 client"], ["arrivée :", `${nbClients(total)} à ${PRIX} €`]] },
   ];

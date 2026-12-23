@@ -5,7 +5,7 @@ export const PALIERS: Palier[] = [
   { id: "creer", nom: "Créer", repere: "Première version", but: "Ton SaaS existe, une vraie personne peut l'ouvrir et s'en servir.", taches: [
     { id: "creer-1", titre: "Choisir une seule idée", detail: "Celle dont tu connais déjà au moins une personne concernée." },
     { id: "creer-2", titre: "En parler à cinq personnes du métier", detail: "Si personne ne reconnaît le problème, change d'idée avant de construire.", strategie: "vingt-conversations" },
-    { id: "creer-3", titre: "Coller le prompt de création", detail: "Dans un projet vide. Teste chaque étape avant de passer à la suivante." },
+    { id: "creer-3", titre: "Coller ton prompt", detail: "En entier, dans un projet vide. Si l'outil s'arrête, écris « continue »." },
     { id: "creer-4", titre: "Mettre en ligne la première version", detail: "Une fonction qui marche vaut mieux que cinq à moitié finies." },
   ] },
   { id: "prouver", nom: "Prouver", repere: "0 €", but: "Une personne que tu ne connais pas paie pour régler ce problème.", taches: [
