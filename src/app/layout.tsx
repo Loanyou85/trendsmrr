@@ -1,11 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { SITE } from "@/lib/site";
 import "./globals.css";
 
 const texte = Geist({ subsets: ["latin"], variable: "--texte", display: "swap" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--mono", display: "swap" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE),
+  alternates: { canonical: "./" },
   title: { default: "TrendsMRR : lance ton SaaS, même sans idée", template: "%s · TrendsMRR" },
   description: "Réponds à quelques questions. Tu repars avec une idée de SaaS, le prompt qui le crée avec l'IA et les stratégies pour trouver tes clients.",
 };

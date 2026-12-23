@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { Page } from "@/composants/Cadre";
 import { Contact } from "@/composants/Contact";
-import { EDITEUR } from "@/lib/editeur";
+import { vendeur } from "@/lib/editeur";
 export const metadata: Metadata = { title: "Confidentialité" };
-export default function P() {
+export default async function P() {
+  const v = await vendeur();
   return <Page><article className="cadre section article"><h1 className="moyen">Confidentialité</h1>
     <section><h2>Ce que l&apos;on garde</h2><ul className="liste"><li>Ton e-mail, pour te connecter</li><li>Les réponses de ton plan, tes tâches cochées et les chiffres que tu saisis</li><li>Tes échanges avec le coach</li><li>L&apos;état de ton abonnement. Ta carte est traitée par Stripe, on ne la voit jamais</li><li>Ton adresse IP pendant un à deux jours environ, pour bloquer les envois abusifs de codes</li></ul><p>Avant la création du compte, tes réponses restent dans ton navigateur.</p></section>
-    <section><h2>Pourquoi</h2><p>Pour fournir le service que tu demandes, le protéger des abus et respecter les obligations comptables. Responsable : {EDITEUR.nom}. Contact : <Contact /></p></section>
+    <section><h2>Pourquoi</h2><p>Pour fournir le service que tu demandes, le protéger des abus et respecter les obligations comptables. Responsable : {v.nom}. Contact : <Contact /></p></section>
     <section><h2>Qui y a accès</h2><p>L&apos;éditeur du site et ses prestataires : Supabase (base de données, Irlande), Vercel (hébergement), Resend (e-mails), Stripe (paiement) et Anthropic (réponses du coach). Certains sont aux États-Unis. Rien n&apos;est vendu.</p></section>
     <section><h2>Cookies</h2><p>Un seul usage : te garder connecté. Aucun cookie publicitaire ni de mesure d&apos;audience.</p></section>
     <section><h2>Tes droits</h2><p>Tu peux supprimer ton compte et ses données depuis ton espace. Tu peux aussi demander une copie, une correction ou une limitation en écrivant à l&apos;adresse ci-dessus. Les factures sont conservées dix ans par obligation légale. En cas de problème, tu peux saisir la CNIL.</p></section>
