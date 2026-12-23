@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import { Tunnel } from "@/composants/Cadre";
 import { Offres } from "@/composants/Offres";
 import { membre } from "@/lib/membre";
+import { PALIERS } from "@/lib/paliers";
 import { STRATEGIES } from "@/lib/strategies";
 export const metadata: Metadata = { title: "Débloquer mon plan", description: "Un accès complet pour 1, 3 ou 12 mois." };
 
 export default async function Tarifs() {
   const moi = await membre();
   return <Tunnel><Offres moi={moi && { id: moi.id, email: moi.email, abonne: moi.abonne }} inclus={[
-    `${STRATEGIES.length} stratégies avec le message à copier`, "5 prompts écrits pour ton produit", "5 paliers et leurs 20 tâches",
-    "Le labo de prix", "Le coach, 250 messages par mois",
+    "3 idées de SaaS choisies avec tes réponses", "Le prompt complet qui crée ton SaaS, et 5 autres pour la suite", `${STRATEGIES.length} stratégies marketing avec le message à copier`,
+    `${PALIERS.length} paliers, ${PALIERS.flatMap((p) => p.taches).length} tâches, un labo de prix`, "Kylian, ton coach IA : 250 messages par mois",
   ]} /></Tunnel>;
 }

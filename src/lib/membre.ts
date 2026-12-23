@@ -36,7 +36,7 @@ export async function exigerAdmin() {
 export const espace = cache(async () => {
   const supabase = await supabaseServeur();
   const [projet, progression, releves] = await Promise.all([
-    supabase.from("projets").select("offre, cible, etape, prix, clients, heures, canal, frein, objectif").maybeSingle(),
+    supabase.from("projets").select("offre, cible, etape, prix, clients, heures, canal, frein, objectif, idee, profil").maybeSingle(),
     supabase.from("progression").select("tache"),
     supabase.from("releves").select("mois, mrr, clients").order("mois", { ascending: false }).limit(12),
   ]);

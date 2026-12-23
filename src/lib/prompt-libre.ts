@@ -11,10 +11,10 @@ export function cadrePrompt(p: Projet) {
   };
 }
 
-/** Le prompt offert. Seul fichier de prompts qui part dans le navigateur. */
+/** Le prompt offert. */
 export function promptLibre(p: Projet): Prompt {
   const { contexte, regles } = cadrePrompt(p);
-  return { id: "page", titre: "La page de vente", usage: "À lancer en premier. Une page, une promesse, un bouton.", libre: true, texte:
+  return { id: "page", titre: "La page de vente", usage: "Une page, une promesse, un bouton. De quoi mesurer l'intérêt avant d'aller plus loin.", libre: true, texte:
 `Construis la page de vente de mon produit.
 
 ${contexte}

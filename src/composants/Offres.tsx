@@ -20,14 +20,14 @@ export function Offres({ moi, inclus }: { moi: Moi; inclus: string[] }) {
   if (moi?.abonne) return <div className="colonne centre"><h1>Tout est déjà ouvert</h1><p className="accroche">Ton accès complet est actif.</p><Link className="bouton large" href="/app">Aller dans mon espace <Fleche /></Link></div>;
   return (
     <div className="colonne offres">
-      <h1>Arrête d&apos;avancer au hasard.</h1>
+      <h1>Ton SaaS n&apos;attend plus que toi.</h1>
       <section className="carte-plan" aria-label="Ton plan">
         <header><span className="pastille" aria-hidden="true">{(plan.prenom || "T")[0].toUpperCase()}</span><div><strong>{plan.prenom ? `Le plan de ${plan.prenom}` : "Ton plan"}</strong><small>{plan.objectif ? `Objectif : ${euros(plan.objectif)} par mois` : "Prêt en quelques questions"}</small></div></header>
-        <ol><li><strong>Ta première stratégie</strong><small>Offerte, à lancer cette semaine</small></li>
-          <li className="flou" aria-hidden="true"><strong>Les suivantes</strong><small>Actions, messages et signaux</small></li><li className="flou" aria-hidden="true"><strong>Tes prompts</strong><small>Accueil, paiement et mesure</small></li><li className="flou" aria-hidden="true"><strong>Ton prochain prix</strong><small>Le calcul et le message</small></li></ol>
-        <span className="verrou"><Verrou /> La suite s&apos;ouvre avec l&apos;abonnement</span>
+        <ol><li><strong>Ton idée</strong><small>3 SaaS choisis avec tes réponses</small></li>
+          <li className="flou" aria-hidden="true"><strong>Ton SaaS</strong><small>Le prompt qui le crée de zéro</small></li><li className="flou" aria-hidden="true"><strong>Tes clients</strong><small>Où ils sont, quoi leur écrire</small></li><li className="flou" aria-hidden="true"><strong>Ton chemin</strong><small>Une étape après l&apos;autre</small></li></ol>
+        <a className="verrou" href="#durees"><Verrou /> Touche pour voir ton plan</a>
       </section>
-      <fieldset className="durees"><legend className="saut">Choisis la durée</legend>
+      <fieldset className="durees" id="durees"><legend className="saut">Choisis la durée</legend>
         {LISTE.map((x) => { const e = economie(x); return <label key={x.id}>
           <input type="radio" name="duree" checked={x.id === id} onChange={() => setId(x.id)} />
           <span><strong>{x.nom}{e > 0 && <mark>−{e} %</mark>}</strong><small>{prixAffiche(prixDe(x)!)} {x.mois === 1 ? "par mois" : `pour ${x.nom}`}</small></span>

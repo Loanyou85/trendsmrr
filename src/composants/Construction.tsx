@@ -8,7 +8,7 @@ export type Bloc = { pense: string; encours: string; fait: string; lignes: [stri
 const OUI_NON = [{ v: "non", t: "Non" }, { v: "oui", t: "Oui" }];
 
 /** Écrit le plan sous les yeux de la personne : chaque ligne est une vraie réponse ou un vrai calcul. */
-export function Construction({ blocs, etapes, change, fini }: { blocs: Bloc[]; etapes: [string, string][]; change: (k: string, v: string) => void; fini: () => void }) {
+export function Construction({ nom, blocs, etapes, change, fini }: { nom: string; blocs: Bloc[]; etapes: [string, string][]; change: (k: string, v: string) => void; fini: () => void }) {
   const [pret, setPret] = useState(false);
   const { p, question, reprendre } = useAvance(12500, [30, 62], () => setPret(true));
   const fil = useRef<HTMLDivElement>(null), feuille = useRef<HTMLDialogElement>(null);
@@ -36,11 +36,11 @@ export function Construction({ blocs, etapes, change, fini }: { blocs: Bloc[]; e
       </div>
       <div className="jauge" role="progressbar" aria-label="Construction du plan" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(p / 25) * 25}><i style={{ width: `${p}%`, transition: "none" }} /></div>
       <p className={`etat-chantier${p === 100 ? " fait" : ""}`}><i>{p === 100 && <Coche />}</i>{etat}</p>
-      {question === 0 && <Rapide titre="Tu peux déjà encaisser un paiement ?" texte="Si ce n'est pas le cas, on l'ajoute au début de ton plan." choix={OUI_NON} repondre={repondre("encaisse")} />}
-      {question === 1 && <Rapide titre="Tu lances ta première action cette semaine ?" texte="Une seule, avec le message déjà écrit." choix={OUI_NON} repondre={repondre("semaine")} />}
+      {question === 0 && <Rapide titre="On passe vraiment à l'action ?" texte="Ton plan commence aujourd'hui, pas lundi prochain." choix={OUI_NON} repondre={repondre("action")} />}
+      {question === 1 && <Rapide titre="Tu serais d'accord pour miser sur toi ?" texte="Tu verras ton plan d'abord. Tu décides après." choix={OUI_NON} repondre={repondre("miser")} />}
       <dialog ref={feuille} className="feuille-plan" aria-labelledby="pret" onCancel={(e) => { e.preventDefault(); fini(); }}>
         <span className="sceau"><Coche /></span>
-        <h2 id="pret">Ton plan est prêt.</h2><p>Il ne manque plus que toi.</p>
+        <h2 id="pret">Ton plan est prêt.</h2><p>{nom ? `À toi de jouer, ${nom}.` : "À toi de jouer."}</p>
         <ol>{etapes.map(([t, d]) => <li key={t}><strong>{t}</strong><small>{d}</small></li>)}</ol>
         <button type="button" className="bouton blanc large" onClick={fini}>Voir mon plan <Fleche /></button>
       </dialog>

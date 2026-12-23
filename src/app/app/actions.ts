@@ -3,17 +3,32 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { exigerMembre } from "@/lib/membre";
 import { PALIERS } from "@/lib/paliers";
-import { validerProjet } from "@/lib/projet";
+import { ideeDe, ideesPour, projetDepuis } from "@/lib/idees";
+import { validerReponses } from "@/lib/projet";
 import { supabaseServeur } from "@/lib/supabase/serveur";
 
 export async function enregistrerProjet(brut: unknown): Promise<boolean> {
   const moi = await exigerMembre();
-  const p = validerProjet(brut);
-  if (!p) return false;
+  const r = validerReponses(brut);
+  if (!r) return false;
+  const p = projetDepuis(ideesPour(r)[0], r);
   const { error } = await (await supabaseServeur()).from("projets").upsert({ ...p, user_id: moi.id, updated_at: new Date().toISOString() });
   if (error) { console.error("projet", error.message); return false; }
   revalidatePath("/app", "layout");
   return true;
+}
+
+/** Change l'idée retenue. Les deux autres idées font partie de l'accès payant. */
+export async function choisirIdee(id: string) {
+  const moi = await exigerMembre();
+  const supabase = await supabaseServeur();
+  const { data } = await supabase.from("projets").select("profil").maybeSingle();
+  const r = validerReponses(data?.profil), i = ideeDe(id);
+  if (!moi.abonne || !r || !i || !ideesPour(r).includes(i)) return;
+  const { offre, cible, prix, canal, idee } = projetDepuis(i, r);
+  const { error } = await supabase.from("projets").update({ offre, cible, prix, canal, idee, updated_at: new Date().toISOString() }).eq("user_id", moi.id);
+  if (error) throw new Error(error.message);
+  revalidatePath("/app", "layout");
 }
 
 export async function cocher(tache: string, fait: boolean) {

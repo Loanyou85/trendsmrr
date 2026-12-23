@@ -18,7 +18,7 @@ function useBoucle(crans: number, ms: number) {
   return [ref, n] as const;
 }
 
-const QUESTIONS = [["Pourquoi personne ", "n'achète"], ["Je monte mon prix ", "quand"], ["Je trouve où mes ", "dix premiers clients"], ["Je fais quoi ", "aujourd'hui"]];
+const QUESTIONS = [["Je lance quoi ", "comme SaaS"], ["Je fais comment ", "sans coder"], ["Je trouve où mes ", "premiers clients"], ["Je fais quoi ", "aujourd'hui"]];
 const TAILLES = QUESTIONS.map(([a, b]) => a.length + b.length + 2);
 const PAUSE = 26, TOTAL = TAILLES.reduce((a, b) => a + b + PAUSE, 0);
 
@@ -37,9 +37,9 @@ export function Saisie() {
 
 export function SceneReponse() {
   const [ref, n] = useBoucle(6, 850);
-  return <div className="apercu bulles" ref={ref} aria-hidden="true">{n < 1 ? <p className="points"><i /><i /><i /></p> : <p>Tes visiteurs lisent, mais n&apos;achètent pas. On commence par ta première phrase.</p>}{n > 2 && <p className="moi">Montre-moi</p>}</div>;
+  return <div className="apercu bulles" ref={ref} aria-hidden="true">{n < 1 ? <p className="points"><i /><i /><i /></p> : <p>Tu aimes le sport et tu as dix heures par semaine ? J&apos;ai trois idées pour toi.</p>}{n > 2 && <p className="moi">Montre-moi</p>}</div>;
 }
-const TACHES = ["Réécrire la promesse", "Montrer le produit", "Répondre aux objections", "Tester avec cinq inconnus"];
+const TACHES = ["Page d'accueil", "Connexion", "Première fonction", "Paiement par carte"];
 export function SceneTaches() {
   const [ref, n] = useBoucle(6, 800);
   return <div className="apercu" ref={ref} aria-hidden="true">{TACHES.map((t, i) => <span key={t} className={`case${i < n ? " on" : ""}`}><i>{i < n && <Coche />}</i>{t}</span>)}</div>;

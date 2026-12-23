@@ -1,10 +1,14 @@
 import type { Projet } from "./calculs";
+import { ideeDe } from "./idees.ts";
+import { promptCreation } from "./prompt-creation.ts";
 import { cadrePrompt, promptLibre, type Prompt } from "./prompt-libre.ts";
 
 /** Prompts à coller dans un outil de création, écrits à partir du projet. À n'importer que côté serveur : les suivants sont payants. */
 export function promptsPour(p: Projet): Prompt[] {
   const { contexte, regles } = cadrePrompt(p);
+  const idee = ideeDe(p.idee);
   return [
+    ...(idee ? [promptCreation(idee)] : []),
     promptLibre(p),
     { id: "accueil", titre: "Les cinq premières minutes", usage: "Du compte créé au premier résultat utile.", libre: false, texte:
 `Construis le parcours entre l'inscription et le premier résultat utile.

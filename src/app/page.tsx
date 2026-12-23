@@ -8,12 +8,13 @@ import { PALIERS } from "@/lib/paliers";
 import { STRATEGIES } from "@/lib/strategies";
 import { OFFRES, prixDe } from "@/lib/tarifs";
 
-const TARIF = `Le plan, ton premier prompt, le premier palier, le suivi de tes chiffres et ${STRATEGIES.filter((s) => s.libre).length} stratégies complètes sont gratuits. L'accès complet coûte ${OFFRES.map((o) => `${prixAffiche(prixDe(o)!)} pour ${o.nom}`).join(", ")}.`;
+const TARIF = `Le questionnaire, ta première idée, un prompt de page de vente, le premier palier, le suivi de tes chiffres et ${STRATEGIES.filter((s) => s.libre).length} stratégies complètes sont gratuits. L'accès complet coûte ${OFFRES.map((o) => `${prixAffiche(prixDe(o)!)} pour ${o.nom}`).join(", ")}.`;
 const QUESTIONS = [
-  ["Il faut déjà avoir un produit ?", "Non. Le premier palier sert justement à trouver un problème pour lequel quelqu'un paie. Si tu vends déjà, le questionnaire te place directement au bon palier."],
+  ["Il faut savoir coder ?", "Non. Tu colles un prompt dans un outil comme Lovable, Cursor ou Claude Code, et l'IA écrit le code. Tu testes chaque étape avant de passer à la suivante."],
+  ["Et si je n'ai aucune idée ?", "C'est le point de départ. Tes réponses servent à choisir trois idées de SaaS : à qui elles servent, à quel prix et où trouver les premiers clients."],
   ["C'est payant ?", TARIF],
+  ["Il y a d'autres frais ?", "Oui, à part de TrendsMRR. L'outil d'IA qui construit ton SaaS a son propre tarif, un nom de domaine se paie à l'année, et Stripe prend une commission sur tes ventes."],
   ["Est-ce que je vais gagner de l'argent ?", "Personne ne peut le garantir. TrendsMRR te donne une méthode et des outils. Le résultat dépend de ton produit, de ton marché et du temps que tu y mets."],
-  ["Augmenter mes prix ne va pas faire fuir mes clients ?", "Certains peuvent partir. C'est pour ça que la méthode commence par les nouveaux clients et calcule à l'avance combien de ventes tu peux perdre sans gagner moins."],
   ["Comment j'arrête ?", "Depuis ton compte, en ligne. Tu gardes l'accès jusqu'à la fin de la période déjà payée."],
 ];
 
@@ -23,29 +24,29 @@ export default function Accueil() {
   return (
     <Page>
       <section className="cadre ouverture">
-        <h1><span>Arrête de construire.</span><em>Commence à vendre.</em></h1>
-        <p className="accroche">Réponds à quelques questions. Tu repars avec la stratégie à lancer cette semaine, les mots pour la vendre et le bon moment pour monter ton prix.</p>
-        <Link className="bouton gros" href="/diagnostic">Construire mon plan <Fleche /></Link>
-        <p className="petit doux">Gratuit, sans carte bancaire et sans compte.</p>
+        <h1><span>Zéro idée. Zéro code.</span><em>Lance ton SaaS quand même.</em></h1>
+        <p className="accroche">On te trouve l&apos;idée. On écrit le prompt qui crée ton app avec l&apos;IA. Et on te montre où sont tes premiers clients.</p>
+        <Link className="bouton gros" href="/diagnostic">Trouver mon idée <Fleche /></Link>
+        <p className="petit doux">Questionnaire gratuit, sans carte bancaire.</p>
         <Saisie />
       </section>
 
       <section className="defilant" aria-label="Outils compatibles">
-        <p className="doux petit">Tes prompts se collent dans l&apos;outil que tu utilises déjà</p>
+        <p className="doux petit">Ton prompt se colle dans l&apos;outil que tu utilises déjà</p>
         <div><ul>{OUTILS.map((o) => <li key={o}>{o}</li>)}</ul><ul aria-hidden="true">{OUTILS.map((o) => <li key={o}>{o}</li>)}</ul></div>
       </section>
 
       <section className="cadre section ecart">
-        <div className="titre-centre"><h2>Quelques questions, et tu sais quoi faire lundi</h2></div>
+        <div className="titre-centre"><h2>De « je ne sais pas quoi lancer » à ton app en ligne</h2></div>
         <ol className="trajet">
-          <li><SceneReponse /><h3>Tu dis où ça coince</h3><p>Une question par écran : où tu en es, ce qui bloque, ce que tu as déjà tenté.</p></li>
-          <li><SceneTaches /><h3>Tu suis une stratégie</h3><p>Cinq actions, le message à copier et le signal qui dit que ça marche.</p></li>
-          <li><SceneChiffres /><h3>Tu vois ce qui rapporte</h3><p>Tu notes tes chiffres. Ton coach s&apos;en sert pour te dire quoi garder et quoi arrêter.</p></li>
+          <li><SceneReponse /><h3>On trouve ton idée</h3><p>Une question par écran, presque rien à écrire. Trois SaaS sortent de tes réponses.</p></li>
+          <li><SceneTaches /><h3>L&apos;IA le construit</h3><p>Tu colles ton prompt. Il décrit tout : les pages, les données, le paiement.</p></li>
+          <li><SceneChiffres /><h3>Tu trouves tes clients</h3><p>{STRATEGIES.length} stratégies prêtes, et Kylian, ton coach IA, pour savoir quoi faire ensuite.</p></li>
         </ol>
       </section>
 
       <section className="cadre section ecart">
-        <div className="titre-centre"><h2>De 0 € à un revenu qui tient</h2><p>Cinq étapes, une seule à la fois. Tes réponses te placent au bon endroit.</p></div>
+        <div className="titre-centre"><h2>De 0 € à un revenu qui tient</h2><p>Six étapes, une seule à la fois. Tu pars de la première.</p></div>
         <ol className="chemin">{PALIERS.map((p, i) => <li key={p.id}><b>{i + 1}</b><h3>{p.nom}</h3><small>{p.repere}</small><p>{p.but}</p></li>)}</ol>
       </section>
 
@@ -65,7 +66,7 @@ export default function Accueil() {
         <div>{QUESTIONS.map(([q, r], i) => <details key={q} open={i === 0}><summary>{q}</summary><p>{r}</p></details>)}</div>
       </section>
 
-      <section className="cadre final"><div><h2>Ton prochain client n&apos;attend pas que ton site soit parfait</h2><Link className="bouton gros" href="/diagnostic">Construire mon plan <Fleche /></Link></div></section>
+      <section className="cadre final"><div><h2>Ton idée t&apos;attend au bout de quelques questions</h2><Link className="bouton gros" href="/diagnostic">Trouver mon idée <Fleche /></Link></div></section>
     </Page>
   );
 }

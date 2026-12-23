@@ -1,3 +1,4 @@
+import type { Reponses } from "./projet";
 import type { Canal, Etape, Famille, Fiche } from "./strategies";
 
 export type ParamsSimulation = { prix: number; nouveaux: number; depart: number; hausse: number };
@@ -23,7 +24,7 @@ export function seuilDePerte(ancien: number, nouveau: number): number {
 
 export type Projet = {
   offre: string; cible: string; etape: Etape; prix: number; clients: number; heures: number; canal: Canal;
-  frein?: Frein; objectif?: number;
+  frein?: Frein; objectif?: number; idee?: string | null; profil?: Reponses | null;
 };
 export type Frein = "monde" | "ventes" | "prix" | "departs";
 const FAMILLE_DU_FREIN: Record<Frein, Famille> = { monde: "Trouver", ventes: "Convertir", prix: "Tarifer", departs: "Garder" };

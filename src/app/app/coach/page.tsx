@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { Cadenas } from "@/composants/Cadenas";
 import { Coach } from "@/composants/Coach";
+import { COACH, Portrait } from "@/composants/Kylian";
 import { exigerMembre } from "@/lib/membre";
 import { supabaseServeur } from "@/lib/supabase/serveur";
-export const metadata: Metadata = { title: "Coach" };
+export const metadata: Metadata = { title: "Kylian, ton coach IA" };
 export default async function P() {
   const moi = await exigerMembre();
-  const titre = <div className="pile"><h1 className="moyen">Le coach</h1><p>C&apos;est une intelligence artificielle. Elle connaît ton plan, tes tâches et tes chiffres, et elle peut se tromper.</p></div>;
-  if (!moi.abonne) return <>{titre}<Cadenas titre="250 messages par mois">Pose tes questions sur ta page, ton prix ou ton prochain message à envoyer.</Cadenas></>;
+  const titre = <div className="pile"><h1 className="moyen qui"><Portrait taille={48} />{COACH}</h1><p>Ton coach est une intelligence artificielle. Il connaît ton idée, tes tâches et tes chiffres, et il peut se tromper.</p></div>;
+  if (!moi.abonne) return <>{titre}<Cadenas titre="250 messages par mois">Pose tes questions sur ton idée, ton SaaS, ton prix ou ton prochain message à envoyer.</Cadenas></>;
   const supabase = await supabaseServeur();
   const [m, s] = await Promise.all([
     supabase.from("messages_coach").select("role, contenu").order("id", { ascending: false }).limit(40),
