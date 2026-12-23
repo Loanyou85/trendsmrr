@@ -1,4 +1,4 @@
-import { COACH_OUVERT } from "@/lib/coach";
+import { coach } from "@/lib/coach";
 import Link from "next/link";
 import { Page } from "@/composants/Cadre";
 import { Fleche } from "@/composants/Icones";
@@ -21,7 +21,8 @@ const QUESTIONS = [
 
 const OUTILS = ["Lovable", "Cursor", "Claude Code", "Bolt", "v0", "Replit", "Framer", "Webflow"];
 
-export default function Accueil() {
+export default async function Accueil() {
+  const { ouvert } = await coach();
   return (
     <Page>
       <section className="cadre ouverture">
@@ -42,7 +43,7 @@ export default function Accueil() {
         <ol className="trajet">
           <li><SceneReponse /><h3>On trouve ton idée</h3><p>Une question par écran, presque rien à écrire. Trois SaaS sortent de tes réponses.</p></li>
           <li><SceneTaches /><h3>L&apos;IA le construit</h3><p>Un seul prompt à coller. Tout est dedans : l&apos;app, la page de vente, le paiement.</p></li>
-          <li><SceneChiffres /><h3>Tu trouves tes clients</h3><p>{STRATEGIES.length} stratégies prêtes{COACH_OUVERT ? ", et Kylian, ton coach IA, pour savoir quoi faire ensuite" : ", avec le message à copier et quoi faire ensuite"}.</p></li>
+          <li><SceneChiffres /><h3>Tu trouves tes clients</h3><p>{STRATEGIES.length} stratégies prêtes{ouvert ? ", et Kylian, ton coach IA, pour savoir quoi faire ensuite" : ", avec le message à copier et quoi faire ensuite"}.</p></li>
         </ol>
       </section>
 

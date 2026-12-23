@@ -1,6 +1,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { getVercelOidcToken } from "@vercel/oidc";
 import { euros, recommander } from "@/lib/calculs";
+import { coach } from "@/lib/coach";
 import { ideeDe } from "@/lib/idees";
 import { espace, membre } from "@/lib/membre";
 import { STRATEGIES } from "@/lib/strategies";
@@ -29,7 +30,7 @@ export async function POST(req: Request) {
   const moi = await membre();
   if (!moi) return refus(401, "Reconnecte-toi pour continuer.");
   if (!moi.abonne) return refus(403, "Le coach s'ouvre avec l'abonnement.");
-  const modele = process.env.COACH_MODELE;
+  const { modele } = await coach();
   if (!modele) return refus(503, "Le coach n'est pas encore ouvert.");
   const question = String((await req.json().catch(() => null))?.message ?? "").trim();
   if (!question || question.length > 4000) return refus(400, "Écris un message de 4 000 caractères au maximum.");
