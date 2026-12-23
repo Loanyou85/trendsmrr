@@ -1,0 +1,17 @@
+import type { Metadata } from "next";
+import { Page } from "@/composants/Cadre";
+import { Contact } from "@/composants/Contact";
+import { prixAffiche } from "@/lib/calculs";
+import { EDITEUR } from "@/lib/editeur";
+import { OFFRES, prixDe } from "@/lib/tarifs";
+export const metadata: Metadata = { title: "Conditions de vente" };
+export default function P() {
+  return <Page><article className="cadre section article"><h1 className="moyen">Conditions de vente</h1>
+    <section><h2>Le vendeur</h2><p>{EDITEUR.nom}, {EDITEUR.adresse}. Contact : <Contact /></p></section>
+    <section><h2>Le service</h2><p>TrendsMRR donne accès à des stratégies marketing, des prompts, un parcours, des calculateurs et un assistant qui utilise l&apos;intelligence artificielle. Le service ne promet aucun revenu. Les réponses de l&apos;assistant peuvent contenir des erreurs : vérifie-les avant de décider.</p></section>
+    <section><h2>Les prix</h2><ul className="liste">{OFFRES.map((o) => <li key={o.id}>{o.nom} : {prixAffiche(prixDe(o)!)} TTC, débités en une fois, {o.periode}</li>)}</ul><p>L&apos;abonnement se renouvelle pour la même durée jusqu&apos;à résiliation. L&apos;abonnement comprend 250 messages au coach par mois. Les messages inclus non utilisés ne se reportent pas.</p></section>
+    <section><h2>Résilier</h2><p>Tu résilies en ligne depuis ton compte, sans motif et sans frais. L&apos;accès reste ouvert jusqu&apos;à la fin de la période payée. Pour l&apos;abonnement de 12 mois, un e-mail te prévient avant le renouvellement.</p></section>
+    <section><h2>Changer d&apos;avis sous 14 jours</h2><p>Si tu achètes en tant que consommateur, tu peux te rétracter dans les 14 jours qui suivent l&apos;achat, sans donner de raison. Écris à <Contact /> avec l&apos;adresse e-mail de ton compte. Le remboursement arrive sur le moyen de paiement utilisé, sous 14 jours.</p></section>
+    <section><h2>En cas de désaccord</h2><p>Écris-nous d&apos;abord. Sans solution, un consommateur peut saisir gratuitement un médiateur de la consommation, dont les coordonnées seront indiquées ici avant l&apos;ouverture des ventes. Le droit français s&apos;applique.</p></section>
+  </article></Page>;
+}
