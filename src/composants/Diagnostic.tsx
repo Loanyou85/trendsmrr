@@ -2,6 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 import { clientsPour, euros, nbClients } from "@/lib/calculs";
 import { ACTIVITES, BLOCAGES, CLE_PROJET, DANS_UN_AN, DELAIS, ENERVE, HEURES, LANCE, MANQUE, PASSIONS, REVES, type Choix } from "@/lib/projet";
+import { PARCOURS, type Pas } from "@/lib/mesures";
+import { noter } from "@/lib/noter";
 import { supabaseNavigateur } from "@/lib/supabase/navigateur";
 import { Analyse } from "./Analyse";
 import { calme, Lettres } from "./Anime";
@@ -20,8 +22,6 @@ const SORTIE = 190, PRIX = 19;
 const AGES = Array.from({ length: 58 }, (_, i) => 18 + i);
 const ENVIES = [[25, "Par curiosité", "Tu regardes, et c'est déjà un début."], [55, "Envie réelle", "Tu as envie que ça marche."], [85, "Grosse envie", "Tu veux y passer du temps, pour de vrai."], [101, "Rien ne m'arrête", "Avec cette énergie, il ne manque qu'une direction."]] as const;
 
-const PARCOURS = ["age", "activite", "enerve", "lance", "manque", "delai", "passion", "prenom", "analyse", "profil", "atouts", "methode", "compte", "saas1", "saas2", "saas3", "saas4", "annonce", "reves", "envie", "blocage", "objectif", "heures", "horizon", "courbe", "bienvenue1", "bienvenue2", "bienvenue3", "bienvenue4", "telephone", "fondateurs", "chemins", "constat", "promesse", "discussion", "construction"] as const;
-type Pas = (typeof PARCOURS)[number];
 const de = (c: Choix, v: string) => c.find((x) => x.v === v);
 
 function Options({ nom, liste, r, change, plusieurs }: { nom: string; liste: Choix; r: R; change: (k: string, v: string) => void; plusieurs?: boolean }) {
@@ -60,6 +60,8 @@ export function Diagnostic() {
     const t = setTimeout(() => setLibre(true), calme() ? 0 : 2400);
     return () => clearTimeout(t);
   }, [pas]);
+
+  useEffect(() => { noter(plan ? "plan" : `ecran:${pas}`); }, [pas, plan]);
 
   /** L'écran entier part dans le flou, puis le suivant se met en place. */
   function changer(action: () => void) {
@@ -118,7 +120,7 @@ export function Diagnostic() {
       freins={[[enerve?.v === "autre" ? "Ta situation actuelle" : enerve?.t ?? "", enerve?.r ?? ""], [`Il te manque : ${manque?.t.toLowerCase()}`, manque?.r ?? ""]]} /> }),
     atouts: () => ({ t: nAtouts > 2 ? "Tu pars avec plus que tu ne crois." : "Tu as de quoi commencer.", sous: "Compté sur tes réponses.", centre: true, bouton: "Trouver ce qui manque", corps: <Atouts liste={atouts} /> }),
     methode: () => ({ t: "Il ne te manque pas du talent.", sous: "Il te manque l'ordre dans lequel faire les choses.", centre: true, corps: <Methode haut={`${nAtouts} sur 5`} legende="tes atouts aujourd'hui" pastille="Il manque la méthode" bas="Ton premier SaaS" fin="puis tes premiers clients" /> }),
-    compte: () => ({ t: "Garde ta progression", sous: "Un code par e-mail, pas de mot de passe.", bouton: null, passer: "Plus tard", corps: <Connexion suite="/tarifs" fini={() => { setConnecte(true); changer(() => setN(n)); }} /> }),
+    compte: () => ({ t: "Garde ta progression", sous: "Un code par e-mail, pas de mot de passe.", bouton: null, passer: "Plus tard", corps: <Connexion suite="/tarifs" origine="diagnostic" fini={() => { setConnecte(true); changer(() => setN(n)); }} /> }),
     saas1: () => diapo("Un SaaS, en une phrase ?", "ecran", <p>Un site ou une app que les gens paient chaque mois pour s&apos;en servir. Comme <b>Canva, Notion ou Netflix</b>.</p>),
     saas2: () => diapo("100 clients à 19 €, c'est 1 900 € par mois.", "barres", <p>Et tant qu&apos;ils restent, <b>ça recommence le mois suivant</b> sans tout revendre.</p>),
     saas3: () => diapo("Tu le crées une fois. Tu le vends chaque mois.", "infini", <ul><li><b>Un abonnement</b>, pas une vente unique.</li><li><b>Rien à stocker</b>, rien à expédier.</li><li>Ton ordinateur suffit.</li><li>Tu peux le <b>revendre</b> un jour.</li></ul>),

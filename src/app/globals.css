@@ -245,3 +245,10 @@ dialog > div { display: grid; gap: .6rem; } dialog .duo { grid-template-columns:
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 @media (max-width: 370px) { .entete .discret { display: none; } }
+/* Mesures de l'admin */
+.periodes { margin: 0; justify-self: start; max-width: 100%; }
+.tuiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: .75rem; margin: 0; } .tuiles > div { padding: 1.1rem 1.2rem; border: 1px solid var(--trait); border-radius: 16px; background: var(--verre); } .tuiles dt, .tuiles small { color: var(--doux); font-size: .875rem; } .tuiles dd { margin: .15rem 0; font-size: 2rem; font-weight: 600; line-height: 1.15; letter-spacing: -.03em; }
+.pires { display: grid; gap: .9rem; } .pires li { display: grid; gap: .1rem; padding-left: .9rem; border-left: 3px solid var(--bleu); } .pires span { color: var(--doux); font-size: .9375rem; }
+.tunnel-t th[scope="rowgroup"] { padding-top: 1.75rem; color: var(--doux); font-weight: 500; font-size: .875rem; } .tunnel-t tbody:first-of-type th[scope="rowgroup"] { padding-top: 1rem; } .tunnel-t th[scope="row"] { font-weight: 400; width: 65%; min-width: 10rem; } .tunnel-t td { vertical-align: top; font-variant-numeric: tabular-nums; } .tunnel-t small { color: var(--doux); white-space: nowrap; }
+.tunnel-t i { display: block; height: 6px; margin-top: .45rem; } .tunnel-t i b { display: block; height: 100%; min-width: 0; border-radius: 0 4px 4px 0; background: var(--bleu); } .tunnel-t tr:hover i b { background: var(--clair); }
+.espace code { font: .875em var(--mono), monospace; color: var(--clair); }

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Confirmation } from "@/composants/Confirmation";
 import { Copier } from "@/composants/Copier";
+import { Noter } from "@/composants/Mesure";
 import { Registre } from "@/composants/Registre";
 import { ReprendrePlan } from "@/composants/ReprendrePlan";
 import { Tache } from "@/composants/Tache";
@@ -15,7 +16,7 @@ const DEPART = { idee: 0, produit: 2, premiers: 3, croissance: 4 };
 
 export default async function Semaine({ searchParams }: { searchParams: Promise<{ paiement?: string }> }) {
   const [moi, { projet, faites }, { paiement }] = await Promise.all([exigerMembre(), espace(), searchParams]);
-  const attente = paiement === "ok" && !moi.abonne && <Confirmation email={EDITEUR.email} />;
+  const attente = paiement === "ok" && (moi.abonne ? <Noter etape="paye" /> : <Confirmation email={EDITEUR.email} />);
   if (!projet) return <><h1 className="moyen">Bienvenue</h1>{attente}<ReprendrePlan vide /></>;
   // Le palier en cours est le premier non terminé à partir du point de départ déclaré.
   const i = Math.max(DEPART[projet.etape], 0);

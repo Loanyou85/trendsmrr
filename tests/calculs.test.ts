@@ -6,6 +6,7 @@ import { promptCreation } from "../src/lib/prompt-creation.ts";
 import { IDEES, ideeDe, ideesPour, projetDepuis } from "../src/lib/idees.ts";
 import { ACTIVITES, PASSIONS, validerReponses } from "../src/lib/projet.ts";
 import { PALIERS } from "../src/lib/paliers.ts";
+import { ETAPE_VALIDE, ORDRE, sourceDe } from "../src/lib/mesures.ts";
 import { economie, OFFRES, parJour, prixDe, RECHARGES, lienPaiement, enVente } from "../src/lib/tarifs.ts";
 
 test("simulation : sans départ ni hausse, le MRR s'additionne", () => {
@@ -72,4 +73,12 @@ test("idées : trois par univers, et un seul prompt complet pour chacune", () =>
     for (const x of [i.nom, i.cible, i.probleme, i.accroche, `${i.prix * 10} € par an`, ...i.fonctions, "# Page de vente", "# Premier pas", "# Paiement", "# Mesure"]) assert.ok(texte.includes(x), x);
     assert.ok(!/undefined|null|NaN/.test(texte));
   }
+});
+test("mesures : chaque étape est acceptée par la base et la source est lue", () => {
+  assert.ok(ORDRE.every((e) => ETAPE_VALIDE.test(e)));
+  assert.equal(new Set(ORDRE).size, ORDRE.length);
+  assert.equal(sourceDe("?utm_source=TikTok Ads", "", "www.trendsmrr.com"), "tiktokads");
+  assert.equal(sourceDe("", "https://l.instagram.com/x", "www.trendsmrr.com"), "instagram.com");
+  assert.equal(sourceDe("", "https://www.trendsmrr.com/radar", "www.trendsmrr.com"), "direct");
+  assert.equal(sourceDe("", "", "www.trendsmrr.com"), "direct");
 });
