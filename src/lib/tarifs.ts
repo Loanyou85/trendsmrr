@@ -9,9 +9,9 @@ const ECART = 1;
 
 // Références relevées le 23/12/2026 sur l'écran d'abonnement de FirstMRR.
 export const OFFRES: Offre[] = [
-  { id: "annuel", nom: "12 mois", periode: "par an", reference: 69.99, mois: 12, lien: null },
-  { id: "trimestre", nom: "3 mois", periode: "tous les 3 mois", reference: 29.99, mois: 3, lien: null },
-  { id: "mensuel", nom: "1 mois", periode: "par mois", reference: 17.99, mois: 1, lien: null },
+  { id: "annuel", nom: "12 mois", periode: "par an", reference: 69.99, mois: 12, lien: "https://buy.stripe.com/fZu6oH9TpdXg0MY6CT53O02" },
+  { id: "trimestre", nom: "3 mois", periode: "tous les 3 mois", reference: 29.99, mois: 3, lien: "https://buy.stripe.com/28E28r5D94mGgLWbXd53O01" },
+  { id: "mensuel", nom: "1 mois", periode: "par mois", reference: 17.99, mois: 1, lien: "https://buy.stripe.com/9B6cN51mT4mG0MYaT953O00" },
 ];
 export const RECHARGES: { credits: 200 | 450 | 1000; reference: number; lien: string | null }[] = [
   { credits: 200, reference: 10, lien: null },
@@ -21,7 +21,7 @@ export const RECHARGES: { credits: 200 | 450 | 1000; reference: number; lien: st
 /** Mention obligatoire tant que le vendeur est en franchise de TVA. */
 export const MENTION_TVA = "TVA non applicable, article 293 B du CGI";
 /** Page Stripe où l'abonné change de carte, télécharge ses factures ou résilie. */
-export const PORTAIL: string | null = null;
+export const PORTAIL: string | null = "https://billing.stripe.com/p/login/9B6cN51mT4mG0MYaT953O00";
 
 /** Arrondi au centime : 19,99 - 1 ne tombe pas juste en virgule flottante. */
 export const prixDe = (o: { reference: number | null }) =>

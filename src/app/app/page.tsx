@@ -1,19 +1,22 @@
 import Link from "next/link";
+import { Confirmation } from "@/composants/Confirmation";
 import { Copier } from "@/composants/Copier";
 import { Registre } from "@/composants/Registre";
 import { ReprendrePlan } from "@/composants/ReprendrePlan";
 import { Tache } from "@/composants/Tache";
 import { clientsPour, euros, prixAffiche, recommander } from "@/lib/calculs";
 import { espace, exigerMembre } from "@/lib/membre";
+import { EDITEUR } from "@/lib/editeur";
 import { ideeDe } from "@/lib/idees";
 import { PALIERS } from "@/lib/paliers";
 import { promptCreation } from "@/lib/prompt-creation";
 import { STRATEGIES } from "@/lib/strategies";
 const DEPART = { idee: 0, produit: 2, premiers: 3, croissance: 4 };
 
-export default async function Semaine() {
-  const [moi, { projet, faites }] = await Promise.all([exigerMembre(), espace()]);
-  if (!projet) return <><h1 className="moyen">Bienvenue</h1><ReprendrePlan vide /></>;
+export default async function Semaine({ searchParams }: { searchParams: Promise<{ paiement?: string }> }) {
+  const [moi, { projet, faites }, { paiement }] = await Promise.all([exigerMembre(), espace(), searchParams]);
+  const attente = paiement === "ok" && !moi.abonne && <Confirmation email={EDITEUR.email} />;
+  if (!projet) return <><h1 className="moyen">Bienvenue</h1>{attente}<ReprendrePlan vide /></>;
   // Le palier en cours est le premier non terminé à partir du point de départ déclaré.
   const i = Math.max(DEPART[projet.etape], 0);
   const palier = PALIERS.slice(i).find((p) => p.taches.some((t) => !faites.includes(t.id))) ?? PALIERS[PALIERS.length - 1];
@@ -21,6 +24,7 @@ export default async function Semaine() {
   const n = palier.taches.filter((t) => faites.includes(t.id)).length;
   const prix = projet.prix || 19, idee = ideeDe(projet.idee), nom = projet.profil?.prenom;
   return <>
+    {attente}
     <ReprendrePlan vide={false} />
     {idee && <section className="bloc vedette"><div className="pile"><small className="etiquette">{nom ? `Le SaaS de ${nom}` : "Ton SaaS"}</small><h1 className="moyen">{idee.nom}</h1><p>{idee.pitch}</p></div>
       <div className="rang">{moi.abonne ? <><Copier texte={promptCreation(idee)} libelle="Copier mon prompt" fort /><Link className="bouton clair" href="/app/prompt">Lire le prompt</Link></> : <Link className="bouton" href="/tarifs">Débloquer le prompt qui le crée</Link>}<Link className="bouton clair" href="/app/idees">Voir mes idées</Link></div></section>}
