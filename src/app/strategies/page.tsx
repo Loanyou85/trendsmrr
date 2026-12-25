@@ -14,12 +14,12 @@ export default async function Strategies({ searchParams }: { searchParams: Promi
   return (
     <Page connecte={Boolean(moi)}>
       <div className="cadre section ecart">
-        <div className="pile"><h1>Les stratégies</h1><p>{moi?.abonne ? "Tout est ouvert avec ton accès." : `${STRATEGIES.filter((s) => s.libre).length} sont libres. Les autres s'ouvrent avec l'abonnement.`}</p></div>
+        <div className="pile"><h1>Les stratégies</h1><p>{moi?.abonne ? "Tout est ouvert avec ton accès." : "Les actions et les messages à copier s'ouvrent avec l'abonnement."}</p></div>
         <nav className="filtres" aria-label="Filtrer par objectif">
           <Link href="/strategies" aria-current={active ? undefined : "true"}>Toutes</Link>
           {FAMILLES.map((f) => <Link key={f} href={`/strategies?famille=${f}`} aria-current={active === f ? "true" : undefined}>{f}</Link>)}
         </nav>
-        <Registre liste={active ? STRATEGIES.filter((s) => s.famille === active) : STRATEGIES} abonne={moi?.abonne} />
+        <Registre liste={active ? STRATEGIES.filter((s) => s.famille === active) : STRATEGIES} />
       </div>
     </Page>
   );

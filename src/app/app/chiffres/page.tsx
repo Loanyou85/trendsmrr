@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { ajouterReleve } from "../actions";
 import { euros } from "@/lib/calculs";
-import { espace } from "@/lib/membre";
+import { espace, exigerAbonne } from "@/lib/membre";
 export const metadata: Metadata = { title: "Chiffres" };
 const nom = (m: string) => new Date(`${m}T00:00:00Z`).toLocaleDateString("fr-FR", { month: "long", year: "numeric", timeZone: "UTC" });
 export default async function Chiffres({ searchParams }: { searchParams: Promise<{ erreur?: string }> }) {
+  await exigerAbonne();
   const [{ releves }, { erreur }] = await Promise.all([espace(), searchParams]);
   const max = Math.max(1, ...releves.map((r) => r.mrr));
   return <><div className="pile"><h1 className="moyen">Tes chiffres</h1><p>Une ligne par mois. Saisir un mois déjà présent le remplace.</p></div>

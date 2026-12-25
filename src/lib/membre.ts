@@ -27,6 +27,13 @@ export async function exigerMembre() {
   return m;
 }
 
+/** Rien ne s'ouvre sans payer : sans abonnement, on revient à l'écran des prix. */
+export async function exigerAbonne() {
+  const m = await exigerMembre();
+  if (!m.abonne) redirect("/tarifs");
+  return m;
+}
+
 export async function exigerAdmin() {
   const m = await exigerMembre();
   if (!m.admin) redirect("/app");

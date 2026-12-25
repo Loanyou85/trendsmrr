@@ -1,7 +1,7 @@
 "use server";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { exigerMembre } from "@/lib/membre";
+import { exigerAbonne, exigerMembre } from "@/lib/membre";
 import { PALIERS } from "@/lib/paliers";
 import { ideeDe, ideesPour, projetDepuis } from "@/lib/idees";
 import { validerReponses } from "@/lib/projet";
@@ -18,13 +18,13 @@ export async function enregistrerProjet(brut: unknown): Promise<boolean> {
   return true;
 }
 
-/** Change l'idée retenue. Les deux autres idées font partie de l'accès payant. */
+/** Change l'idée retenue. */
 export async function choisirIdee(id: string) {
-  const moi = await exigerMembre();
+  const moi = await exigerAbonne();
   const supabase = await supabaseServeur();
   const { data } = await supabase.from("projets").select("profil").maybeSingle();
   const r = validerReponses(data?.profil), i = ideeDe(id);
-  if (!moi.abonne || !r || !i || !ideesPour(r).includes(i)) return;
+  if (!r || !i || !ideesPour(r).includes(i)) return;
   const { offre, cible, prix, canal, idee } = projetDepuis(i, r);
   const { error } = await supabase.from("projets").update({ offre, cible, prix, canal, idee, updated_at: new Date().toISOString() }).eq("user_id", moi.id);
   if (error) throw new Error(error.message);
@@ -32,9 +32,8 @@ export async function choisirIdee(id: string) {
 }
 
 export async function cocher(tache: string, fait: boolean) {
-  const moi = await exigerMembre();
-  const palier = PALIERS.findIndex((p) => p.taches.some((t) => t.id === tache));
-  if (palier < 0 || (palier > 0 && !moi.abonne)) return;
+  const moi = await exigerAbonne();
+  if (!PALIERS.some((p) => p.taches.some((t) => t.id === tache))) return;
   const table = (await supabaseServeur()).from("progression");
   const { error } = fait ? await table.upsert({ user_id: moi.id, tache }) : await table.delete().eq("user_id", moi.id).eq("tache", tache);
   if (error) throw new Error(error.message);
@@ -42,7 +41,7 @@ export async function cocher(tache: string, fait: boolean) {
 }
 
 export async function ajouterReleve(form: FormData) {
-  const moi = await exigerMembre();
+  const moi = await exigerAbonne();
   const mois = String(form.get("mois") ?? ""), mrr = Number(form.get("mrr")), clients = Number(form.get("clients"));
   if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(mois) || !(mrr >= 0 && mrr < 1e9) || !(Number.isInteger(clients) && clients >= 0 && clients < 1e9)) redirect("/app/chiffres?erreur=1");
   const { error } = await (await supabaseServeur()).from("releves").upsert({ user_id: moi.id, mois: `${mois}-01`, mrr, clients });

@@ -38,7 +38,7 @@ export function recommander<T extends Fiche>(p: Projet, toutes: T[], faites: str
     .filter((s) => s.etapes.includes(p.etape) && !faites.includes(s.slug))
     .map((s, i) => ({
       s, i,
-      score: (p.frein && s.famille === FAMILLE_DU_FREIN[p.frein] ? 6 : 0) + (s.canaux.includes(p.canal) ? 3 : 0) + (s.heures <= p.heures ? 2 : 0) + (s.libre ? 1 : 0)
+      score: (p.frein && s.famille === FAMILLE_DU_FREIN[p.frein] ? 6 : 0) + (s.canaux.includes(p.canal) ? 3 : 0) + (s.heures <= p.heures ? 2 : 0)
         + (s.famille === "Tarifer" && p.clients >= 10 ? 2 : 0),
     }))
     .sort((a, b) => b.score - a.score || a.i - b.i)

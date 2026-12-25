@@ -13,7 +13,7 @@ export const PARCOURS = Object.keys(ECRANS) as Pas[];
 export const TUNNEL: { groupe: string; etapes: [string, string][] }[] = [
   { groupe: "Arrivée", etapes: [["page:/", "Page d'accueil"]] },
   { groupe: "Questionnaire", etapes: PARCOURS.map((p) => [`ecran:${p}`, ECRANS[p]]) },
-  { groupe: "Paiement", etapes: [["plan", "Plan gratuit affiché"], ["offres", "Écran des prix, sans compte"], ["email:offres", "E-mail demandé avant de payer"], ["offres:compte", "Écran des prix, connecté"], ["payer", "Page de carte Stripe ouverte"], ["paye", "Paiement réussi"]] },
+  { groupe: "Paiement", etapes: [["offres", "Écran des prix, sans compte"], ["email:offres", "E-mail demandé avant de payer"], ["offres:compte", "Écran des prix, connecté"], ["payer", "Page de carte Stripe ouverte"], ["paye", "Paiement réussi"]] },
 ];
 export const ORDRE = TUNNEL.flatMap((g) => g.etapes.map(([e]) => e));
 

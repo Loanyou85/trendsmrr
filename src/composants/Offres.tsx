@@ -44,7 +44,7 @@ export function Offres({ moi, inclus }: { moi: Moi; inclus: string[] }) {
         {!enVente(o) ? <button className="bouton blanc large" disabled>Paiement bientôt ouvert</button>
           : moi ? <a className="bouton blanc large" href={lienPaiement(o.lien!, moi.id, moi.email)} onClick={() => noter(`payer:${o.id}`)}>Débloquer pour {prixAffiche(prix)} <Fleche /></a>
           : <Link className="bouton blanc large" href="/connexion?suite=/tarifs">Débloquer mon plan <Fleche /></Link>}
-        {!moi && <Link className="lien-nu" href="/connexion">Continuer avec la version gratuite</Link>}
+        {moi ? <Link className="lien-nu" href="/app/compte">Mon compte</Link> : <Link className="lien-nu" href="/connexion">J&apos;ai déjà un accès</Link>}
       </div>
     </div>
   );

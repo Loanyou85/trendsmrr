@@ -1,4 +1,5 @@
 "use client";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { clientsPour, euros, nbClients } from "@/lib/calculs";
 import { ACTIVITES, BLOCAGES, CLE_PROJET, DANS_UN_AN, DELAIS, ENERVE, HEURES, LANCE, MANQUE, PASSIONS, REVES, type Choix } from "@/lib/projet";
@@ -12,7 +13,6 @@ import { Construction, type Bloc } from "./Construction";
 import { Curseur } from "./Curseur";
 import { Fleche, Retour } from "./Icones";
 import { montant, Objectif } from "./Objectif";
-import { Plan } from "./Plan";
 import { Roue } from "./Roue";
 import { Atouts, Chemins, CourbeVive, Discussion, Fondateurs, Icone, Methode, Points, Profil, Promesse, Telephone } from "./Scenes";
 
@@ -41,7 +41,7 @@ function Options({ nom, liste, r, change, plusieurs }: { nom: string; liste: Cho
 export function Diagnostic() {
   const [n, setN] = useState(0);
   const [r, setR] = useState(DEPART);
-  const [plan, setPlan] = useState(false);
+  const router = useRouter();
   const [sort, setSort] = useState(false);
   const [libre, setLibre] = useState(false);
   const [connecte, setConnecte] = useState(false);
@@ -54,14 +54,14 @@ export function Diagnostic() {
     if (premier.current) { premier.current = false; return; }
     window.scrollTo(0, 0);
     titre.current?.focus({ preventScroll: true });
-  }, [n, plan]);
+  }, [n]);
   useEffect(() => {
     if (pas !== "constat") return;
     const t = setTimeout(() => setLibre(true), calme() ? 0 : 2400);
     return () => clearTimeout(t);
   }, [pas]);
 
-  useEffect(() => { noter(plan ? "plan" : `ecran:${pas}`); }, [pas, plan]);
+  useEffect(() => { noter(`ecran:${pas}`); if (pas === "construction") router.prefetch("/tarifs"); }, [pas, router]);
 
   /** L'écran entier part dans le flou, puis le suivant se met en place. */
   function changer(action: () => void) {
@@ -74,10 +74,9 @@ export function Diagnostic() {
   const objectif = montant(Number(r.visee)), nom = r.prenom.trim();
   function terminer() {
     try { localStorage.setItem(CLE_PROJET, JSON.stringify({ ...r, prenom: nom, objectif })); } catch { /* navigation privée */ }
-    changer(() => setPlan(true));
+    router.push("/tarifs");
   }
   const suivant = () => changer(() => setN(n + 1));
-  if (plan) return <Plan nom={nom} objectif={objectif} heures={de(HEURES, r.heures)?.t ?? ""} titre={titre} recommencer={() => { setPlan(false); setN(0); }} />;
 
   const avec = (t: string) => (nom ? `${nom}, ${t}` : t[0].toUpperCase() + t.slice(1));
   const passion = PASSIONS.find((p) => p.v === r.passion), reves = r.reves.split(",").filter(Boolean).map((v) => de(REVES, v)!).filter((x) => x.v !== "autre");

@@ -21,11 +21,11 @@ export default async function FicheStrategie({ params }: P) {
       <article className="cadre section article">
         <div className="pile"><p><Link href={`/strategies?famille=${s.famille}`}>{s.famille}</Link></p><h1>{s.titre}</h1><p className="accroche">{s.resume}</p></div>
         <dl className="faits"><div><dt>Temps</dt><dd>{s.heures} h</dd></div><div><dt>Budget</dt><dd>{s.budget}</dd></div><div><dt>Le signal que ça marche</dt><dd>{s.signal}</dd></div></dl>
-        {s.libre || moi?.abonne ? <>
+        {moi?.abonne ? <>
           <section><h2>Les cinq actions</h2><ol className="numeros">{s.actions.map((a) => <li key={a}><span>{a}</span></li>)}</ol></section>
           <section><h2>Le message à adapter</h2><p className="modele">{s.modele}</p><Copier texte={s.modele} /></section>
           <section><h2>L&apos;erreur à éviter</h2><p>{s.piege}</p></section>
-        </> : <section className="bloc fort"><h2>La suite est dans l&apos;abonnement</h2><p>Les cinq actions, le message à copier et l&apos;erreur à éviter.</p><div className="rang"><Link className="bouton" href="/tarifs">Voir les durées</Link><Link className="bouton clair" href="/strategies">Lire une stratégie libre</Link></div></section>}
+        </> : <section className="bloc fort"><h2>La suite est dans l&apos;abonnement</h2><p>Les cinq actions, le message à copier et l&apos;erreur à éviter.</p><div className="rang"><Link className="bouton" href="/tarifs">Voir les durées</Link></div></section>}
       </article>
     </Page>
   );

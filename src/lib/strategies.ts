@@ -12,7 +12,6 @@ export type Strategie = {
   signal: string;
   canaux: Canal[];
   etapes: Etape[];
-  libre: boolean;
   actions: string[];
   modele: string;
   piege: string;
@@ -24,7 +23,7 @@ export const enFiche = ({ actions: _a, modele: _m, piege: _p, ...f }: Strategie)
 
 export const STRATEGIES: Strategie[] = [
   {
-    slug: "vingt-conversations", titre: "Vingt conversations avant une ligne de pub", famille: "Trouver", libre: true,
+    slug: "vingt-conversations", titre: "Vingt conversations avant une ligne de pub", famille: "Trouver",
     resume: "Parler à vingt personnes qui ont déjà le problème, pour récupérer leurs mots et tes premiers acheteurs.",
     heures: 8, budget: "0 €", signal: "Au moins 5 personnes décrivent le problème sans que tu l'aies nommé",
     canaux: ["direct"], etapes: ["idee", "produit"],
@@ -39,7 +38,7 @@ export const STRATEGIES: Strategie[] = [
     piege: "Demander « est-ce que tu l'achèterais ? ». Tout le monde répond oui. Demande ce que la personne a déjà payé.",
   },
   {
-    slug: "reponses-utiles", titre: "Répondre là où la question est déjà posée", famille: "Trouver", libre: true,
+    slug: "reponses-utiles", titre: "Répondre là où la question est déjà posée", famille: "Trouver",
     resume: "Repérer les fils où des gens cherchent une solution, et donner la réponse complète avant de citer ton outil.",
     heures: 4, budget: "0 €", signal: "Une visite sur dix venue de ces réponses crée un compte",
     canaux: ["ecrit", "direct"], etapes: ["produit", "premiers"],
@@ -54,7 +53,7 @@ export const STRATEGIES: Strategie[] = [
     piege: "Copier la même réponse partout. Les modérateurs la suppriment et ton nom reste associé au spam.",
   },
   {
-    slug: "page-une-promesse", titre: "Une page, une promesse, un bouton", famille: "Convertir", libre: true,
+    slug: "page-une-promesse", titre: "Une page, une promesse, un bouton", famille: "Convertir",
     resume: "Réécrire ta page d'accueil pour qu'un inconnu sache en cinq secondes ce qu'il obtient et quoi faire.",
     heures: 5, budget: "0 €", signal: "3 personnes sur 5 redisent ta promesse avec leurs mots après cinq secondes",
     canaux: ["ecrit", "produit"], etapes: ["produit", "premiers"],
@@ -69,7 +68,7 @@ export const STRATEGIES: Strategie[] = [
     piege: "Lister dix fonctionnalités. Le visiteur cherche si sa situation est comprise, pas ce que contient le menu.",
   },
   {
-    slug: "prix-de-lancement", titre: "Un prix de lancement qui a une fin", famille: "Tarifer", libre: true,
+    slug: "prix-de-lancement", titre: "Un prix de lancement qui a une fin", famille: "Tarifer",
     resume: "Vendre tôt à tarif réduit, avec un nombre de places réel et une hausse annoncée dès le départ.",
     heures: 3, budget: "0 €", signal: "Les 10 premières places partent sans remise supplémentaire",
     canaux: ["direct", "ecrit"], etapes: ["idee", "produit"],
@@ -84,7 +83,7 @@ export const STRATEGIES: Strategie[] = [
     piege: "Prolonger l'offre « exceptionnellement ». Tes clients apprennent à attendre la prochaine.",
   },
   {
-    slug: "demo-en-public", titre: "La démonstration en 40 secondes", famille: "Trouver", libre: true,
+    slug: "demo-en-public", titre: "La démonstration en 40 secondes", famille: "Trouver",
     resume: "Filmer un problème réel résolu à l'écran, sans intro ni visage, et le publier en série.",
     heures: 6, budget: "0 €", signal: "Une vidéo sur huit dépasse trois fois ta médiane de vues",
     canaux: ["video"], etapes: ["produit", "premiers", "croissance"],
@@ -99,7 +98,7 @@ export const STRATEGIES: Strategie[] = [
     piege: "Changer de format à chaque vidéo. Tu ne sauras jamais ce qui a fait la différence.",
   },
   {
-    slug: "bilan-avant-hausse", titre: "Le bilan avant la hausse", famille: "Tarifer", libre: true,
+    slug: "bilan-avant-hausse", titre: "Le bilan avant la hausse", famille: "Tarifer",
     resume: "Vérifier en une heure si ton prix est trop bas, avec quatre signes observables.",
     heures: 1, budget: "0 €", signal: "Trois signes sur quatre sont présents : tu peux augmenter",
     canaux: ["produit", "direct"], etapes: ["premiers", "croissance"],
@@ -114,7 +113,7 @@ export const STRATEGIES: Strategie[] = [
     piege: "Comparer ton prix à celui du concurrent le moins cher. Compare-le à ce que le problème coûte.",
   },
   {
-    slug: "nouveaux-dabord", titre: "Augmenter pour les nouveaux d'abord", famille: "Tarifer", libre: false,
+    slug: "nouveaux-dabord", titre: "Augmenter pour les nouveaux d'abord", famille: "Tarifer",
     resume: "Passer au prix supérieur sans toucher aux clients en place, et mesurer l'effet sur les ventes.",
     heures: 2, budget: "0 €", signal: "Le revenu par visiteur monte, même si le nombre de ventes baisse un peu",
     canaux: ["produit"], etapes: ["premiers", "croissance"],
@@ -129,7 +128,7 @@ export const STRATEGIES: Strategie[] = [
     piege: "Revenir en arrière après trois jours calmes. Trois jours ne disent rien.",
   },
   {
-    slug: "hausse-clients-existants", titre: "Annoncer une hausse à tes clients", famille: "Tarifer", libre: false,
+    slug: "hausse-clients-existants", titre: "Annoncer une hausse à tes clients", famille: "Tarifer",
     resume: "Augmenter les abonnés en place avec un préavis, une raison et une porte de sortie honnête.",
     heures: 4, budget: "0 €", signal: "Moins de clients perdus que ton seuil de rentabilité",
     canaux: ["direct", "ecrit"], etapes: ["croissance"],
@@ -144,7 +143,7 @@ export const STRATEGIES: Strategie[] = [
     piege: "Annoncer la hausse au milieu d'une newsletter. Un client qui la découvre sur son relevé part fâché.",
   },
   {
-    slug: "annuel-dix-mois", titre: "L'annuel au prix de dix mois", famille: "Tarifer", libre: false,
+    slug: "annuel-dix-mois", titre: "L'annuel au prix de dix mois", famille: "Tarifer",
     resume: "Encaisser une année d'avance et réduire les départs, avec une remise simple à comprendre.",
     heures: 3, budget: "0 €", signal: "Un nouveau client sur cinq choisit l'annuel",
     canaux: ["produit", "ecrit"], etapes: ["premiers", "croissance"],
@@ -159,7 +158,7 @@ export const STRATEGIES: Strategie[] = [
     piege: "Dépenser la trésorerie de l'annuel comme un revenu du mois. Tu dois encore onze mois de service.",
   },
   {
-    slug: "trois-offres", titre: "Trois offres, une évidente", famille: "Tarifer", libre: false,
+    slug: "trois-offres", titre: "Trois offres, une évidente", famille: "Tarifer",
     resume: "Construire une grille où l'offre du milieu correspond à ton client type, et où celle du haut a une vraie raison d'exister.",
     heures: 5, budget: "0 €", signal: "Plus de la moitié des ventes vont à l'offre du milieu",
     canaux: ["produit"], etapes: ["croissance"],
@@ -174,7 +173,7 @@ export const STRATEGIES: Strategie[] = [
     piege: "Créer une offre basse décorative. Des clients l'achèteront, et ils méritent un produit complet.",
   },
   {
-    slug: "page-alternative", titre: "La page « alternative à »", famille: "Trouver", libre: false,
+    slug: "page-alternative", titre: "La page « alternative à »", famille: "Trouver",
     resume: "Capter les personnes qui comparent déjà, avec un comparatif juste, y compris là où l'autre est meilleur.",
     heures: 6, budget: "0 €", signal: "Premières visites depuis les moteurs en 4 à 8 semaines",
     canaux: ["ecrit"], etapes: ["premiers", "croissance"],
@@ -189,7 +188,7 @@ export const STRATEGIES: Strategie[] = [
     piege: "Un tableau où tu gagnes partout. Personne n'y croit, et le dénigrement est interdit.",
   },
   {
-    slug: "outil-gratuit", titre: "Le petit outil gratuit", famille: "Trouver", libre: false,
+    slug: "outil-gratuit", titre: "Le petit outil gratuit", famille: "Trouver",
     resume: "Offrir un calculateur ou un générateur utile seul, qui amène naturellement à ton produit.",
     heures: 12, budget: "0 à 20 €", signal: "Un utilisateur de l'outil sur vingt laisse son e-mail",
     canaux: ["produit", "ecrit"], etapes: ["premiers", "croissance"],
@@ -204,7 +203,7 @@ export const STRATEGIES: Strategie[] = [
     piege: "Bloquer le résultat derrière un e-mail. L'outil n'est alors plus partagé.",
   },
   {
-    slug: "partenaire-meme-client", titre: "Le partenaire qui a déjà ton client", famille: "Trouver", libre: false,
+    slug: "partenaire-meme-client", titre: "Le partenaire qui a déjà ton client", famille: "Trouver",
     resume: "Faire recommander ton produit par quelqu'un qui sert la même personne pour un autre besoin.",
     heures: 6, budget: "Commission", signal: "Un partenaire sur dix contactés envoie un premier client",
     canaux: ["direct"], etapes: ["premiers", "croissance"],
@@ -219,7 +218,7 @@ export const STRATEGIES: Strategie[] = [
     piege: "Signer un contrat complexe avant la première vente. Un accord d'une page suffit pour tester.",
   },
   {
-    slug: "lancement-par-vagues", titre: "Lancer en trois vagues", famille: "Trouver", libre: false,
+    slug: "lancement-par-vagues", titre: "Lancer en trois vagues", famille: "Trouver",
     resume: "Étaler ton lancement sur trois publics au lieu de tout jouer sur une seule journée.",
     heures: 10, budget: "0 €", signal: "La deuxième vague convertit mieux que la première",
     canaux: ["ecrit", "video", "direct"], etapes: ["produit", "premiers"],
@@ -234,7 +233,7 @@ export const STRATEGIES: Strategie[] = [
     piege: "Attendre d'être prêt pour la vague 1. Elle sert justement à découvrir ce qui ne l'est pas.",
   },
   {
-    slug: "premiere-reussite", titre: "La première réussite en cinq minutes", famille: "Convertir", libre: false,
+    slug: "premiere-reussite", titre: "La première réussite en cinq minutes", famille: "Convertir",
     resume: "Raccourcir le chemin entre l'inscription et le moment où le client comprend l'intérêt.",
     heures: 8, budget: "0 €", signal: "La part d'inscrits qui atteignent ce moment augmente de moitié",
     canaux: ["produit"], etapes: ["premiers", "croissance"],
@@ -249,7 +248,7 @@ export const STRATEGIES: Strategie[] = [
     piege: "Ajouter une visite guidée de douze bulles. Si le parcours a besoin d'un guide, raccourcis le parcours.",
   },
   {
-    slug: "relance-humaine", titre: "La relance écrite à la main", famille: "Convertir", libre: false,
+    slug: "relance-humaine", titre: "La relance écrite à la main", famille: "Convertir",
     resume: "Récupérer les inscrits silencieux avec un message court, envoyé par une vraie personne.",
     heures: 2, budget: "0 €", signal: "Une réponse sur cinq messages",
     canaux: ["direct", "ecrit"], etapes: ["premiers", "croissance"],
@@ -264,7 +263,7 @@ export const STRATEGIES: Strategie[] = [
     piege: "Automatiser trop tôt. Tu perds les réponses qui expliquent pourquoi les gens partent.",
   },
   {
-    slug: "preuve-chiffree", titre: "L'étude de cas d'un seul client", famille: "Convertir", libre: false,
+    slug: "preuve-chiffree", titre: "L'étude de cas d'un seul client", famille: "Convertir",
     resume: "Raconter un avant/après vérifiable, avec l'accord du client et ses propres chiffres.",
     heures: 5, budget: "0 €", signal: "La page est citée ou envoyée dans tes échanges de vente",
     canaux: ["ecrit", "video"], etapes: ["premiers", "croissance"],
@@ -279,7 +278,7 @@ export const STRATEGIES: Strategie[] = [
     piege: "Inventer ou arrondir. Un faux témoignage est une pratique commerciale interdite, et ça finit par se voir.",
   },
   {
-    slug: "raison-du-depart", titre: "La question du départ", famille: "Garder", libre: false,
+    slug: "raison-du-depart", titre: "La question du départ", famille: "Garder",
     resume: "Comprendre pourquoi un client s'en va, et proposer la bonne réponse sans l'empêcher de partir.",
     heures: 3, budget: "0 €", signal: "Une raison dépasse 40 % des départs : tu sais quoi corriger",
     canaux: ["produit", "direct"], etapes: ["premiers", "croissance"],
@@ -294,7 +293,7 @@ export const STRATEGIES: Strategie[] = [
     piege: "Cacher le bouton. En France, un abonnement souscrit en ligne doit pouvoir se résilier en ligne.",
   },
   {
-    slug: "paiements-echoues", titre: "Récupérer les paiements échoués", famille: "Garder", libre: false,
+    slug: "paiements-echoues", titre: "Récupérer les paiements échoués", famille: "Garder",
     resume: "Éviter de perdre des clients qui voulaient rester, à cause d'une carte expirée.",
     heures: 2, budget: "0 €", signal: "La moitié des paiements échoués sont récupérés",
     canaux: ["produit"], etapes: ["premiers", "croissance"],
@@ -309,7 +308,7 @@ export const STRATEGIES: Strategie[] = [
     piege: "Couper l'accès dès le premier échec. Tu transformes un problème de carte en départ.",
   },
   {
-    slug: "rendez-vous-mensuel", titre: "Le bilan mensuel envoyé au client", famille: "Garder", libre: false,
+    slug: "rendez-vous-mensuel", titre: "Le bilan mensuel envoyé au client", famille: "Garder",
     resume: "Rappeler chaque mois au client ce que ton produit a fait pour lui, avec ses propres chiffres.",
     heures: 6, budget: "0 €", signal: "Plus d'un destinataire sur trois ouvre son compte ensuite",
     canaux: ["produit", "ecrit"], etapes: ["croissance"],

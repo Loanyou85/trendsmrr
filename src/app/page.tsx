@@ -9,7 +9,7 @@ import { PALIERS } from "@/lib/paliers";
 import { STRATEGIES } from "@/lib/strategies";
 import { OFFRES, prixDe } from "@/lib/tarifs";
 
-const TARIF = `Le questionnaire, ta première idée, le premier palier, le suivi de tes chiffres et ${STRATEGIES.filter((s) => s.libre).length} stratégies complètes sont gratuits. L'accès complet coûte ${OFFRES.map((o) => `${prixAffiche(prixDe(o)!)} pour ${o.nom}`).join(", ")}.`;
+const TARIF = `Oui. Tu réponds d'abord aux questions, puis tu débloques ton plan : tes idées, ton prompt, les stratégies et la suite. L'accès coûte ${OFFRES.map((o) => `${prixAffiche(prixDe(o)!)} pour ${o.nom}`).join(", ")}.`;
 const QUESTIONS = [
   ["Il faut savoir coder ?", "Non. Tu colles un prompt dans un outil comme Lovable, Cursor ou Claude Code, et l'IA écrit le code. Si elle s'arrête en route, tu écris « continue »."],
   ["Et si je n'ai aucune idée ?", "C'est le point de départ. Tes réponses servent à choisir trois idées de SaaS : à qui elles servent, à quel prix et où trouver les premiers clients."],
@@ -29,7 +29,7 @@ export default async function Accueil() {
         <h1><span>Zéro idée. Zéro code.</span><em>Lance ton SaaS quand même.</em></h1>
         <p className="accroche">On te trouve l&apos;idée. On écrit le prompt qui crée ton app avec l&apos;IA. Et on te montre où sont tes premiers clients.</p>
         <Link className="bouton gros" href="/diagnostic">Trouver mon idée <Fleche /></Link>
-        <p className="petit doux">Questionnaire gratuit, sans carte bancaire.</p>
+        <p className="petit doux">Réponds aux questions, puis débloque ton plan dès {prixAffiche(Math.min(...OFFRES.map((o) => prixDe(o)!)))}.</p>
         <Saisie />
       </section>
 
