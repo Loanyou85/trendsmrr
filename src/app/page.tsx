@@ -9,7 +9,7 @@ import { PALIERS } from "@/lib/paliers";
 import { STRATEGIES } from "@/lib/strategies";
 import { OFFRES, prixDe } from "@/lib/tarifs";
 
-const TARIF = `Oui. Tu réponds d'abord aux questions, puis tu débloques ton plan : tes idées, ton prompt, les stratégies et la suite. L'accès coûte ${OFFRES.map((o) => `${prixAffiche(prixDe(o)!)} pour ${o.nom}`).join(", ")}.`;
+const TARIF = `Oui. Tu réponds d'abord à six questions, puis tu débloques ton plan : tes idées, ton prompt, les stratégies et la suite. L'accès coûte ${OFFRES.map((o) => `${prixAffiche(prixDe(o)!)} pour ${o.nom}`).join(", ")}.`;
 const QUESTIONS = [
   ["Il faut savoir coder ?", "Non. Tu colles un prompt dans un outil comme Lovable, Cursor ou Claude Code, et l'IA écrit le code. Si elle s'arrête en route, tu écris « continue »."],
   ["Et si je n'ai aucune idée ?", "C'est le point de départ. Tes réponses servent à choisir trois idées de SaaS : à qui elles servent, à quel prix et où trouver les premiers clients."],
@@ -29,7 +29,7 @@ export default async function Accueil() {
         <h1><span>Zéro idée. Zéro code.</span><em>Lance ton SaaS quand même.</em></h1>
         <p className="accroche">On te trouve l&apos;idée. On écrit le prompt qui crée ton app avec l&apos;IA. Et on te montre où sont tes premiers clients.</p>
         <Link className="bouton gros" href="/diagnostic">Trouver mon idée <Fleche /></Link>
-        <p className="petit doux">Réponds aux questions, puis débloque ton plan dès {prixAffiche(Math.min(...OFFRES.map((o) => prixDe(o)!)))}.</p>
+        <p className="petit doux">6 questions, puis tu débloques ton plan dès {prixAffiche(Math.min(...OFFRES.map((o) => prixDe(o)!)))}.</p>
         <Saisie />
       </section>
 
@@ -41,7 +41,7 @@ export default async function Accueil() {
       <section className="cadre section ecart">
         <div className="titre-centre"><h2>De « je ne sais pas quoi lancer » à ton app en ligne</h2></div>
         <ol className="trajet">
-          <li><SceneReponse /><h3>On trouve ton idée</h3><p>Une question par écran, presque rien à écrire. Trois SaaS sortent de tes réponses.</p></li>
+          <li><SceneReponse /><h3>On trouve ton idée</h3><p>Six questions, rien à écrire. Trois SaaS sortent de tes réponses.</p></li>
           <li><SceneTaches /><h3>L&apos;IA le construit</h3><p>Un seul prompt à coller. Tout est dedans : l&apos;app, la page de vente, le paiement.</p></li>
           <li><SceneChiffres /><h3>Tu trouves tes clients</h3><p>{STRATEGIES.length} stratégies prêtes{ouvert ? ", et Kylian, ton coach IA, pour savoir quoi faire ensuite" : ", avec le message à copier et quoi faire ensuite"}.</p></li>
         </ol>
@@ -68,7 +68,7 @@ export default async function Accueil() {
         <div>{QUESTIONS.map(([q, r], i) => <details key={q} open={i === 0}><summary>{q}</summary><p>{r}</p></details>)}</div>
       </section>
 
-      <section className="cadre final"><div><h2>Ton idée t&apos;attend au bout de quelques questions</h2><Link className="bouton gros" href="/diagnostic">Trouver mon idée <Fleche /></Link></div></section>
+      <section className="cadre final"><div><h2>Ton idée est à six questions d&apos;ici</h2><Link className="bouton gros" href="/diagnostic">Trouver mon idée <Fleche /></Link></div></section>
     </Page>
   );
 }

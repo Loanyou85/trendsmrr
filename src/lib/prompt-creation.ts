@@ -1,8 +1,24 @@
 import type { Idee } from "./idees";
+import type { Reponses } from "./projet";
 
+const OUTIL: Record<string, string> = {
+  lovable: "- Tu travailles dans Lovable : utilise ses solutions intégrées pour les données, la connexion et la mise en ligne, et ne me demande jamais de lancer une commande.",
+  cursor: "- Tu travailles dans Cursor : lance les commandes toi-même quand tu le peux. Sinon, donne-les une par une, prêtes à copier, en disant à quoi elles servent.",
+  claude: "- Tu travailles dans Claude Code : enchaîne les étapes, lance les tests après chacune et enregistre ton travail avec Git à chaque étape réussie.",
+};
+const STYLE: Record<string, string> = {
+  sombre: "- Style sombre et tech : fond presque noir, textes clairs, une seule couleur vive pour les boutons et les chiffres importants.",
+  clair: "- Style clair et épuré : fond blanc, textes foncés, traits fins, une seule couleur pour les boutons.",
+  colore: "- Style coloré et joyeux : fond clair, deux couleurs franches, coins très arrondis, petites animations quand une action réussit.",
+  chic: "- Style chic et sobre : tons crème et foncés, titres avec empattements, beaucoup d'espace, aucune couleur criarde.",
+};
+/** Peu de temps : on met en ligne une fonction, puis on ajoute. */
+const RYTHME = "- J'ai moins de dix heures par semaine : rends la première fonction utilisable et présentable avant de commencer les autres.";
+
+const plus = (x: string | false | undefined) => (x ? `\n${x}` : "");
 const liste = (l: string[]) => l.map((x) => `- ${x}`).join("\n");
 /** Le seul prompt du site : il crée le SaaS en entier, du projet vide à la vente. Payant, côté serveur uniquement. */
-export const promptCreation = (i: Idee) =>
+export const promptCreation = (i: Idee, r?: Partial<Reponses> | null) =>
 `Crée de zéro un SaaS complet, prêt à être mis en ligne et à vendre des abonnements : l'app, la page de vente, le premier pas, le paiement et la mesure. Le projet est vide : tu pars de rien.
 
 # Le produit
@@ -17,7 +33,7 @@ export const promptCreation = (i: Idee) =>
 - Après chaque étape, vérifie toi-même qu'elle marche et corrige avant de continuer.
 - Si tu atteins ta limite, dis où tu en es. Quand j'écris « continue », reprends exactement là.
 - Interromps-toi seulement s'il te faut une clé ou une décision que tu ne peux pas prendre à ma place. En attendant, avance sur le reste.
-- Quand un détail manque, choisis la solution la plus simple et note-la dans « choix.md ».
+- Quand un détail manque, choisis la solution la plus simple et note-la dans « choix.md ».${plus(OUTIL[r?.outil ?? ""])}${plus((r?.heures ?? 40) < 10 && RYTHME)}
 
 # Première version : ces fonctions, et rien d'autre
 ${liste(i.fonctions)}
@@ -72,8 +88,8 @@ Dans cet ordre :
 - Prévois les états vides, le chargement et les erreurs, avec un message clair à chaque fois.
 
 # Design
-- Pensé d'abord pour un téléphone de 390 px de large, puis pour un ordinateur.
-- Une seule police, une couleur d'accent, beaucoup d'espace, des boutons d'au moins 44 px de haut.
+- Pensé d'abord pour un téléphone de 390 px de large, puis pour un ordinateur.${plus(STYLE[r?.style ?? ""])}
+- ${STYLE[r?.style ?? ""] ? "Deux polices au maximum," : "Une seule police, une couleur d'accent,"} beaucoup d'espace, des boutons d'au moins 44 px de haut.
 - Textes en français simple, avec les mots du métier du client.
 - Contrastes lisibles et navigation complète au clavier.
 - N'invente ni avis, ni chiffre, ni logo de client.

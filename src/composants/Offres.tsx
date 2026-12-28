@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { euros, prixAffiche } from "@/lib/calculs";
 import { noter } from "@/lib/noter";
-import { CLE_PROJET } from "@/lib/projet";
+import { CLE_PROJET, clientsDe, PASSIONS } from "@/lib/projet";
 import { economie, enVente, lienPaiement, MENTION_TVA, OFFRES, parJour, prixDe } from "@/lib/tarifs";
 import { Coche, Fleche, Verrou } from "./Icones";
 
@@ -12,10 +12,10 @@ const LISTE = [...OFFRES].reverse();
 
 export function Offres({ moi, inclus }: { moi: Moi; inclus: string[] }) {
   const [id, setId] = useState<string>("annuel");
-  const [plan, setPlan] = useState<{ prenom?: string; objectif?: number }>({});
+  const [plan, setPlan] = useState<{ objectif?: number; pour?: string }>({});
   useEffect(() => {
     // Le plan du visiteur n'existe que dans son navigateur.
-    try { const p = JSON.parse(localStorage.getItem(CLE_PROJET) ?? "{}"); queueMicrotask(() => setPlan({ prenom: String(p?.prenom ?? "").slice(0, 40), objectif: Number(p?.objectif) || undefined })); } catch { /* rien à reprendre */ }
+    try { const p = JSON.parse(localStorage.getItem(CLE_PROJET) ?? "{}"); queueMicrotask(() => setPlan({ objectif: Number(p?.objectif) || undefined, pour: PASSIONS.some((x) => x.v === p?.passion) && Number(p?.client) ? clientsDe(p.passion).find((x) => x.v === p.client)?.t.toLowerCase() : undefined })); } catch { /* rien à reprendre */ }
   }, []);
   const etape = moi?.abonne ? null : moi ? "offres:compte" : "offres";
   useEffect(() => { if (etape) noter(etape); }, [etape]);
@@ -25,10 +25,10 @@ export function Offres({ moi, inclus }: { moi: Moi; inclus: string[] }) {
     <div className="colonne offres">
       <h1>Ton SaaS n&apos;attend plus que toi.</h1>
       <section className="carte-plan" aria-label="Ton plan">
-        <header><span className="pastille" aria-hidden="true">{(plan.prenom || "T")[0].toUpperCase()}</span><div><strong>{plan.prenom ? `Le plan de ${plan.prenom}` : "Ton plan"}</strong><small>{plan.objectif ? `Objectif : ${euros(plan.objectif)} par mois` : "Prêt en quelques questions"}</small></div></header>
-        <ol><li><strong>Ton idée</strong><small>3 SaaS choisis avec tes réponses</small></li>
+        <header><span className="pastille" aria-hidden="true">T</span><div><strong>Ton plan</strong><small>{plan.objectif ? `Objectif : ${euros(plan.objectif)} par mois` : "Prêt en six questions"}</small></div></header>
+        <ol><li><strong>Ton idée</strong><small>{plan.pour ? `3 SaaS, dont un pour ${plan.pour}` : "3 SaaS choisis avec tes réponses"}</small></li>
           <li className="flou" aria-hidden="true"><strong>Ton SaaS</strong><small>Le prompt qui le crée de zéro</small></li><li className="flou" aria-hidden="true"><strong>Tes clients</strong><small>Où ils sont, quoi leur écrire</small></li><li className="flou" aria-hidden="true"><strong>Ton chemin</strong><small>Une étape après l&apos;autre</small></li></ol>
-        <a className="verrou" href="#durees"><Verrou /> Touche pour voir ton plan</a>
+        <a className="verrou" href="#durees"><Verrou /> Touche pour débloquer ton plan</a>
       </section>
       <fieldset className="durees" id="durees"><legend className="saut">Choisis la durée</legend>
         {LISTE.map((x) => { const e = economie(x); return <label key={x.id}>

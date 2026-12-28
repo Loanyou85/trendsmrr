@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   alternates: { canonical: "./" },
   title: { default: "TrendsMRR : lance ton SaaS, même sans idée", template: "%s · TrendsMRR" },
-  description: "Réponds à quelques questions. Tu repars avec une idée de SaaS, le prompt qui le crée avec l'IA et les stratégies pour trouver tes clients.",
+  description: "Réponds à six questions, puis débloque ton idée de SaaS, le prompt qui la crée avec l'IA et les stratégies pour trouver tes clients.",
 };
 export const viewport: Viewport = { themeColor: "#030509" };
 

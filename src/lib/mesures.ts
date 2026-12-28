@@ -1,10 +1,7 @@
 /** Les écrans du questionnaire, dans l'ordre, avec le nom affiché dans l'admin. */
 export const ECRANS = {
-  age: "Âge", activite: "Activité", enerve: "Ce qui pèse", lance: "Déjà tenté", manque: "Ce qui manque", delai: "Quand démarrer", passion: "Passion", prenom: "Prénom",
-  analyse: "Analyse des réponses", profil: "Profil", atouts: "Atouts", methode: "La méthode", compte: "Créer son compte",
-  saas1: "C'est quoi un SaaS", saas2: "100 clients à 19 €", saas3: "Créer une fois", saas4: "Pourquoi maintenant", annonce: "Parle-moi de toi", reves: "Pour quoi", envie: "Envie", blocage: "Ce qui freine",
-  objectif: "Objectif par mois", heures: "Heures par semaine", horizon: "Dans un an", courbe: "Courbe", bienvenue1: "Bienvenue 1", bienvenue2: "Bienvenue 2", bienvenue3: "Bienvenue 3", bienvenue4: "Bienvenue 4",
-  telephone: "Téléphone", fondateurs: "Fondateurs", chemins: "Les deux chemins", constat: "Le constat", promesse: "La promesse", discussion: "Message de Kylian", construction: "Création du plan",
+  passion: "1. Univers", client: "2. Client visé", heures: "3. Temps par semaine", outil: "4. Outil d'IA", style: "5. Style de l'app", objectif: "6. Objectif par mois",
+  construction: "Création du plan", compte: "Créer son compte",
 } as const;
 export type Pas = keyof typeof ECRANS;
 export const PARCOURS = Object.keys(ECRANS) as Pas[];

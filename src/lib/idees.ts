@@ -87,10 +87,11 @@ export const IDEES: Idee[] = [
   ]),
 ];
 
-/** Trois idées de l'univers choisi : les plus simples d'abord quand le temps est court. */
-export function ideesPour(r: Pick<Reponses, "passion" | "heures">): Idee[] {
-  const l = IDEES.filter((i) => i.passion === r.passion);
-  return r.heures < 20 ? [...l].sort((a, b) => a.effort - b.effort) : l;
+/** Trois idées de l'univers choisi : celle du client visé d'abord, puis les plus simples quand le temps est court. */
+export function ideesPour(r: Pick<Reponses, "passion" | "heures"> & { client?: string }): Idee[] {
+  const l = IDEES.filter((i) => i.passion === r.passion), visee = l[Number(r.client) - 1];
+  const suite = r.heures < 20 ? [...l].sort((a, b) => a.effort - b.effort) : l;
+  return visee ? [visee, ...suite.filter((i) => i !== visee)] : suite;
 }
 export const ideeDe = (id: string | null | undefined) => IDEES.find((i) => i.id === id);
 /** Ce que le reste de l'espace lit : offre, client et prix viennent de l'idée retenue. */

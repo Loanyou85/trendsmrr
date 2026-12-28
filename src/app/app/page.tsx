@@ -27,12 +27,12 @@ export default async function Semaine({ searchParams }: { searchParams: Promise<
   const i = Math.max(DEPART[projet.etape], 0);
   const palier = PALIERS.slice(i).find((p) => p.taches.some((t) => !faites.includes(t.id))) ?? PALIERS[PALIERS.length - 1];
   const n = palier.taches.filter((t) => faites.includes(t.id)).length;
-  const prix = projet.prix || 19, idee = ideeDe(projet.idee), nom = projet.profil?.prenom;
+  const prix = projet.prix || 19, idee = ideeDe(projet.idee);
   return <>
     {paye}
     <ReprendrePlan vide={false} />
-    {idee && <section className="bloc vedette"><div className="pile"><small className="etiquette">{nom ? `Le SaaS de ${nom}` : "Ton SaaS"}</small><h1 className="moyen">{idee.nom}</h1><p>{idee.pitch}</p></div>
-      <div className="rang"><Copier texte={promptCreation(idee)} libelle="Copier mon prompt" fort /><Link className="bouton clair" href="/app/prompt">Lire le prompt</Link><Link className="bouton clair" href="/app/idees">Voir mes idées</Link></div></section>}
+    {idee && <section className="bloc vedette"><div className="pile"><small className="etiquette">Ton SaaS</small><h1 className="moyen">{idee.nom}</h1><p>{idee.pitch}</p></div>
+      <div className="rang"><Copier texte={promptCreation(idee, projet.profil)} libelle="Copier mon prompt" fort /><Link className="bouton clair" href="/app/prompt">Lire le prompt</Link><Link className="bouton clair" href="/app/idees">Voir mes idées</Link></div></section>}
     <div className="pile">{idee ? <h2>Étape en cours : {palier.nom}</h2> : <h1 className="moyen">{palier.nom}</h1>}<p>{palier.but}</p></div>
     <div className="colonnes">
       <section className="bloc"><h2>À faire maintenant</h2><div className="jauge" role="progressbar" aria-label="Avancement du palier" aria-valuemin={0} aria-valuemax={palier.taches.length} aria-valuenow={n}><i style={{ width: `${(n / palier.taches.length) * 100}%` }} /></div>

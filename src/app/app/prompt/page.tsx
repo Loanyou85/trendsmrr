@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: "Mon prompt" };
 export default async function Prompt() {
   await exigerAbonne();
   const { projet } = await espace();
-  const idee = ideeDe(projet?.idee), texte = idee ? promptCreation(idee) : null;
+  const idee = ideeDe(projet?.idee), texte = idee ? promptCreation(idee, projet?.profil) : null;
   return <><div className="pile"><h1 className="moyen">Un seul prompt. Tout ton SaaS.</h1><p>L&apos;app, la page de vente, le paiement et la mesure sont dedans. Ouvre un projet vide dans Lovable, Cursor ou Claude Code, et colle-le en entier.</p></div>
     {!idee && <ReprendrePlan vide />}
     {idee && texte && <section className="bloc vedette"><div className="pile"><small className="etiquette">Ton SaaS</small><h2>{idee.nom}</h2></div>
