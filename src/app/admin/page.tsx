@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { changerAcces } from "./actions";
+import { Alertes } from "@/composants/Alertes";
 import { Logo } from "@/composants/Cadre";
 import { SansMoi } from "@/composants/Mesure";
 import { Mesures, PERIODES, type M } from "@/composants/Mesures";
@@ -7,7 +8,7 @@ import { Onglets } from "@/composants/Onglets";
 import { exigerAdmin } from "@/lib/membre";
 import { ORDRE } from "@/lib/mesures";
 import { supabaseServeur } from "@/lib/supabase/serveur";
-export const metadata: Metadata = { title: "Admin", robots: { index: false } };
+export const metadata: Metadata = { title: "Admin", robots: { index: false }, manifest: "/admin.webmanifest", icons: { apple: "/admin-180.png" }, appleWebApp: { title: "TrendsMRR", statusBarStyle: "black" } };
 type T = { comptes: number; plans: number; abonnes: number; offerts: { email: string; role: string }[]; clients: { email: string; inscrit: string; offre: string | null; statut: string | null; intervalle: string | null; nb: number | null }[] };
 const duree = (i: string | null, n: number | null) => i === "year" ? "12 mois" : i === "month" ? `${n ?? 1} mois` : "";
 export default async function Admin({ searchParams }: { searchParams: Promise<{ erreur?: string; jours?: string }> }) {
@@ -19,6 +20,7 @@ export default async function Admin({ searchParams }: { searchParams: Promise<{ 
   if (mesures.error) throw new Error(mesures.error.message);
   const t = data as T;
   return <div className="cadre"><header className="entete"><Logo /></header><Onglets admin /><main className="espace"><h1 className="moyen">Admin</h1><SansMoi />
+    <Alertes />
     <Mesures m={mesures.data as M} jours={jours} />
     <section className="bloc"><h2>Depuis le début</h2><dl className="faits"><div><dt>Comptes</dt><dd>{t.comptes}</dd></div><div><dt>Plans enregistrés</dt><dd>{t.plans}</dd></div><div><dt>Abonnés payants</dt><dd>{t.abonnes}</dd></div></dl></section>
     <section className="bloc"><h2>Accès offerts</h2><p>La personne a tout, sans payer, dès qu&apos;elle se connecte avec cette adresse.</p>

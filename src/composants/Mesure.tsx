@@ -7,6 +7,15 @@ import { CLE_REFUS, noter } from "@/lib/noter";
 export function Pages() {
   const ici = usePathname();
   useEffect(() => { if (!ici.startsWith("/admin")) noter(`page:${ici}`); }, [ici]);
+  // Un vrai geste distingue une personne d'un robot : c'est lui qui prévient l'administrateur.
+  useEffect(() => {
+    if (ici.startsWith("/admin")) return;
+    const gestes = ["pointermove", "pointerdown", "touchstart", "wheel", "keydown"] as const;
+    const vu = (e: Event) => { if (e.isTrusted) { noter("present"); retirer(); } };
+    const retirer = () => gestes.forEach((g) => removeEventListener(g, vu));
+    gestes.forEach((g) => addEventListener(g, vu, { passive: true }));
+    return retirer;
+  }, [ici]);
   return null;
 }
 export function Noter({ etape }: { etape: string }) {
