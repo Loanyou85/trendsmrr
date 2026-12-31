@@ -4,6 +4,7 @@ import { clientsPour, simuler, seuilDePerte, recommander } from "../src/lib/calc
 import { STRATEGIES } from "../src/lib/strategies.ts";
 import { promptCreation } from "../src/lib/prompt-creation.ts";
 import { IDEES, ideeDe, ideesPour, projetDepuis } from "../src/lib/idees.ts";
+import { extrait, IDEE_EXEMPLE, premierePhrase } from "../src/lib/exemple.ts";
 import { CLIENTS, clientsDe, OUTILS, PASSIONS, STYLES, validerReponses } from "../src/lib/projet.ts";
 import { PALIERS } from "../src/lib/paliers.ts";
 import { ETAPE_VALIDE, ORDRE, sourceDe } from "../src/lib/mesures.ts";
@@ -98,4 +99,14 @@ test("mesures : chaque étape est acceptée par la base et la source est lue", (
   assert.equal(sourceDe("", "https://l.instagram.com/x", "www.trendsmrr.com"), "instagram.com");
   assert.equal(sourceDe("", "https://www.trendsmrr.com/radar", "www.trendsmrr.com"), "direct");
   assert.equal(sourceDe("", "", "www.trendsmrr.com"), "direct");
+});
+test("exemple de l'écran des prix : hors du catalogue payant, et jamais le prompt entier", () => {
+  assert.equal(ideeDe(IDEE_EXEMPLE.id), undefined);
+  assert.ok(IDEES.every((i) => i.nom !== IDEE_EXEMPLE.nom && i.pitch !== IDEE_EXEMPLE.pitch));
+  const e = extrait(promptCreation({ ...IDEE_EXEMPLE, passion: "autre" }), 4);
+  assert.equal(e.debut.split("\n").length, 4);
+  assert.ok(e.total > 60);
+  assert.ok(!e.debut.includes(IDEE_EXEMPLE.fonctions[0]));
+  const p = premierePhrase(STRATEGIES.find((s) => s.slug === "vingt-conversations")!.modele);
+  assert.match(p, /aujourd'hui\.$/); assert.ok(!/\[(métier|problème)\]/.test(p));
 });
