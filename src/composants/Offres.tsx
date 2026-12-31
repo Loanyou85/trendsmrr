@@ -29,7 +29,7 @@ export function Offres({ moi, inclus, exemple }: { moi: Moi; inclus: string[]; e
       <p className="le-tien"><Verrou /><span>{plan.objectif
         ? <><strong>Le tien est fait avec tes réponses</strong>{plan.pour ? `3 idées de SaaS, dont une pour ${plan.pour}` : "3 idées de SaaS"}, pour viser {euros(plan.objectif)} par mois.</>
         : <><strong>Le tien se fait avec tes réponses</strong>Six questions, rien à écrire. <Link href="/diagnostic">Répondre aux questions</Link></>}</span></p>
-      <fieldset className="durees" id="durees"><legend className="saut">Choisis la durée</legend>
+      <fieldset className="durees"><legend className="saut">Choisis la durée</legend>
         {LISTE.map((x) => { const e = economie(x); return <label key={x.id}>
           <input type="radio" name="duree" checked={x.id === id} onChange={() => setId(x.id)} />
           <span><strong>{x.nom}{e > 0 && <mark>−{e} %</mark>}</strong><small>{prixAffiche(prixDe(x)!)} {x.mois === 1 ? "par mois" : `pour ${x.nom}`}</small></span>
