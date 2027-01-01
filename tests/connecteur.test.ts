@@ -61,5 +61,5 @@ test("offre Max : textes complets, et rien ne s'écrit avant l'analyse", () => {
   const avec = { ...p, etude: { concurrents: [c("A", "https://a.com")], constats: ["d"] } }, plan = { ...p, etude: { ...avec.etude, videos: [{ ...v, faite: true, vues: 1200, clics: 30 }, v] } };
   assert.match(max.contenus(avec, false), /30 vidéos/); assert.match(max.contenus(plan, false), /1 vidéos tournées sur 2[\s\S]*Vidéo 2/); assert.match(max.contenus(plan, true), /30 jours/);
   for (const t of [max.etudier(p), max.etudier(avec), max.contenus(avec, false), max.contenus(plan, false), max.pages(p), max.pages(p, max.NOMS_PAGES[1]), max.controle(p), max.bilan(plan, [{ mois: "2027-01-01", mrr: 10, clients: 1 }, { mois: "2027-02-01", mrr: 30, clients: 2 }]), max.bilan(p, []), ...max.OBJETS.map((o) => max.vendre(p, o))]) { assert.ok(t.length > 300); assert.ok(!/undefined|\bnull\b|NaN|\[object/.test(t), t.slice(0, 200)); }
-  assert.deepEqual(max.fusionner([c("A", "https://www.a.com/x"), c("B", "https://b.com")], [c("A2", "https://a.com")]).map((x) => x.nom), ["A2", "B"]);
+  assert.deepEqual(max.fusionner([c("Éklo", "https://www.capterra.com/p/1"), c("B", "https://tiktok.com/@b")], [c("EKLO", "https://eklo.fr"), c("C", "https://tiktok.com/@c")]).map((x) => x.nom), ["EKLO", "B", "C"]);
 });

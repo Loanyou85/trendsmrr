@@ -132,7 +132,7 @@ export function serveur(jeton: string, e: dire.Etat) {
   s.registerTool("enregistrer_analyse", { title: "Ranger l'analyse", description: "Offre Max. Enregistre les SaaS trouvés, leurs comptes et leurs vidéos. Seulement ce qui a été lu sur une page : les nombres non visibles restent vides. S'ajoute à ce qui est déjà rangé.", annotations: ECRIT,
     inputSchema: z.object({
       saas: z.array(z.object({
-        nom: court(80), site: lien, pays: z.string().max(60).optional(), ressemble: court(300).describe("En quoi il ressemble au SaaS de la personne"), prix: z.string().max(80).optional(),
+        nom: court(80), site: lien.describe("Son propre site, ou à défaut son compte. Pas un comparateur"), pays: z.string().max(60).optional(), ressemble: court(300).describe("En quoi il ressemble au SaaS de la personne"), prix: z.string().max(80).optional(),
         comptes: z.array(z.object({ reseau: z.enum(["TikTok", "Instagram", "YouTube", "LinkedIn", "X", "Autre"]), lien, abonnes: nombre })).max(6).default([]),
         videos: z.array(z.object({ lien, accroche: court(300), format: court(120), fonction: z.string().max(160).optional(), vues: nombre })).max(6).default([]),
         marche: court(500).describe("Ce qui marche dans son contenu"), manque: court(400).describe("Ce qu'il ne montre pas, ou fait mal"),

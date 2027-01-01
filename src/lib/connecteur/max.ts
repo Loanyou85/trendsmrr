@@ -187,9 +187,9 @@ ${top.map((v) => `- « ${v.accroche} » : ${n(v.vues!)} vues${v.clics !== undefi
 N'invente aucun chiffre, et ne promets pas de résultat.`;
 }
 export const analyseRangee = (e: Etude) => `C'est enregistré : ${e.concurrents?.length ?? 0} SaaS analysés. La personne les retrouve ici : ${SITE}/app/contenu. Fais-lui un résumé court, puis propose « strategie_contenu » pour écrire ses 30 vidéos.`;
-/** Ajoute les nouveaux SaaS, et remplace ceux déjà connus, reconnus à leur adresse. */
+/** Ajoute les nouveaux SaaS, et remplace ceux déjà connus, reconnus à leur nom : plusieurs peuvent n'avoir qu'une page TikTok pour adresse. */
 export function fusionner(avant: Concurrent[], apres: Concurrent[]) {
-  const cle = (c: Concurrent) => { try { return new URL(c.site).hostname.replace(/^www\./, ""); } catch { return c.site; } }, m = new Map(avant.map((c) => [cle(c), c]));
+  const cle = (c: Concurrent) => c.nom.normalize("NFD").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "") || c.site, m = new Map(avant.map((c) => [cle(c), c]));
   for (const c of apres) m.set(cle(c), c);
   return [...m.values()].slice(-40);
 }
