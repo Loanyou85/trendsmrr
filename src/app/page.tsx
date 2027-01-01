@@ -2,10 +2,10 @@ import { coach } from "@/lib/coach";
 import Link from "next/link";
 import { Page } from "@/composants/Cadre";
 import { Exemple } from "@/composants/Exemple";
-import { Fleche } from "@/composants/Icones";
+import { Coche, Fleche } from "@/composants/Icones";
 import { Nuage, Saisie, SceneChiffres, SceneReponse, SceneTaches } from "@/composants/Vitrine";
 import { prixAffiche } from "@/lib/calculs";
-import { MONTRE } from "@/lib/montre";
+import { contenu, MONTRE } from "@/lib/montre";
 import { PALIERS } from "@/lib/paliers";
 import { STRATEGIES } from "@/lib/strategies";
 import { economie, MENTION_TVA, OFFRES, parJour, prixDe } from "@/lib/tarifs";
@@ -67,7 +67,8 @@ export default async function Accueil() {
       </section>
 
       <section className="cadre section ecart" id="prix">
-        <div className="titre-centre"><h2>Un accès complet, trois durées</h2><p>Tout est inclus dans chaque durée. Seul le prix par jour change.</p></div>
+        <div className="titre-centre"><h2>Un accès complet, trois durées</h2><p>Chaque durée ouvre exactement la même chose. Seul le prix par jour change.</p></div>
+        <ul className="inclus">{contenu(ouvert).map((t) => <li key={t}><Coche />{t}</li>)}</ul>
         <ul className="grille-prix">{PRIX.map((o) => <li key={o.id} className={o.id === "annuel" ? "phare" : ""}>
           <h3>{o.nom}{economie(o) > 0 && <mark>−{economie(o)} %</mark>}</h3>
           <p className="nombre">{prixAffiche(prixDe(o)!)}</p>
