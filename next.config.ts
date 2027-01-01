@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 const config: NextConfig = {
   poweredByHeader: false,
+  // Les anciennes adresses sont dans des vidéos déjà publiées.
+  async redirects() {
+    return [{ source: "/diagnostic", destination: "/demarrer", permanent: true }, ...["idees", "prompt", "paliers", "prix", "chiffres"].map((x) => ({ source: `/app/${x}`, destination: "/app", permanent: false }))];
+  },
   async headers() {
     return [{ source: "/:path*", headers: [
       { key: "X-Content-Type-Options", value: "nosniff" },

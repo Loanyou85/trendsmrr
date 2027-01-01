@@ -42,7 +42,7 @@ export function Connexion({ suite, origine, fini }: { suite: string; origine: Or
         ? <label className="champ"><span>Ton e-mail</span><input type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} /></label>
         : <label className="champ"><span>Le code reçu à {email}</span><input ref={champ} required inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6,8}" maxLength={8} value={code} onChange={(e) => setCode(e.target.value.replace(/\D/g, ""))} /></label>}
       <div role="alert">{message && <p className="erreur">{message}</p>}</div>
-      <button className={fini ? "bouton blanc large" : "bouton large"} disabled={occupe}>{occupe ? "Un instant" : envoye ? "Me connecter" : "Recevoir mon code"}</button>
+      <button className="bouton large" disabled={occupe}>{occupe ? "Un instant" : envoye ? (fini ? "Passer au paiement" : "Me connecter") : "Recevoir mon code"}</button>
       {envoye && <div className="rang"><button type="button" className="lien-nu" disabled={occupe} onClick={() => void envoyer()}>Renvoyer un code</button><button type="button" className="lien-nu" onClick={() => { setEnvoye(false); setCode(""); setMessage(""); }}>Changer d&apos;e-mail</button></div>}
     </form>
   );

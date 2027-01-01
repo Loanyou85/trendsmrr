@@ -19,4 +19,4 @@ export async function proxy(req: NextRequest) {
   await supabase.auth.getUser();
   return res;
 }
-export const config = { matcher: ["/app/:path*", "/admin/:path*", "/connexion", "/strategies/:path*", "/radar", "/tarifs", "/api/coach"] };
+export const config = { matcher: ["/app/:path*", "/admin/:path*", "/connexion", "/strategies/:path*", "/radar", "/tarifs", "/oauth/autoriser", "/api/coach"] };

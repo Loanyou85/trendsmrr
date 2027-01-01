@@ -3,7 +3,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { effacerCoach } from "@/app/app/actions";
 type M = { role: "user" | "assistant"; contenu: string };
-const IDEES = ["Par quoi je commence cette semaine ?", "L'outil affiche une erreur : ", "Est-ce que mon prix est trop bas ?"];
+const IDEES = ["Par quoi je commence cette semaine ?", "L'outil affiche une erreur : ", "Est-ce que mon prix est trop bas ?"];
 export function Coach({ depart, solde }: { depart: M[]; solde: number }) {
   const [fil, setFil] = useState(depart);
   const [texte, setTexte] = useState("");
@@ -29,7 +29,7 @@ export function Coach({ depart, solde }: { depart: M[]; solde: number }) {
     setOccupe(false);
   }
   return <>
-    <div className="fil">{fil.map((m, i) => <p key={i} className={`bulle ${m.role}`}><span className="saut">{m.role === "user" ? "Toi : " : "Kylian : "}</span>{m.contenu || "Il réfléchit"}</p>)}<div ref={bas} /></div>
+    <div className="fil-coach">{fil.map((m, i) => <p key={i} className={`bulle ${m.role}`}><span className="saut">{m.role === "user" ? "Toi : " : "Kylian : "}</span>{m.contenu || "Il réfléchit"}</p>)}<div ref={bas} /></div>
     {fil.length === 0 && <div className="filtres">{IDEES.map((i) => <button key={i} type="button" className="bouton clair" onClick={() => { setTexte(i); champ.current?.focus(); }}>{i.trim()}</button>)}</div>}
     <form className="bloc" onSubmit={(e) => { e.preventDefault(); void envoyer(); }}>
       <label className="champ"><span>Ton message</span><textarea ref={champ} rows={3} maxLength={4000} value={texte} onChange={(e) => setTexte(e.target.value)} /></label>

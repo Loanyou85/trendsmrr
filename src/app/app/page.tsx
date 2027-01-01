@@ -1,45 +1,45 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { MaPhrase, Veille } from "@/composants/Branchement";
 import { Confirmation } from "@/composants/Confirmation";
-import { Copier } from "@/composants/Copier";
+import { Guide } from "@/composants/Guide";
+import { Coche } from "@/composants/Icones";
 import { Noter } from "@/composants/Mesure";
-import { Registre } from "@/composants/Registre";
-import { ReprendrePlan } from "@/composants/ReprendrePlan";
 import { Tache } from "@/composants/Tache";
-import { clientsPour, euros, prixAffiche, recommander } from "@/lib/calculs";
-import { espace, exigerMembre } from "@/lib/membre";
+import { clientsPour, euros, prixAffiche } from "@/lib/calculs";
+import { CHANTIER, etapeChantier } from "@/lib/chantier";
+import { choisie, tachesDuMoment } from "@/lib/connecteur/dire";
 import { EDITEUR } from "@/lib/editeur";
 import { ideeRetenue } from "@/lib/idees";
-import { PALIERS } from "@/lib/paliers";
-import { promptCreation } from "@/lib/prompt-creation";
-import { STRATEGIES } from "@/lib/strategies";
-const DEPART = { idee: 0, produit: 2, premiers: 3, croissance: 4 };
+import { espace, exigerMembre } from "@/lib/membre";
 
-export default async function Semaine({ searchParams }: { searchParams: Promise<{ paiement?: string }> }) {
-  const [moi, { projet, faites }, { paiement }] = await Promise.all([exigerMembre(), espace(), searchParams]);
+export default async function MonSaas({ searchParams }: { searchParams: Promise<{ paiement?: string }> }) {
+  const [moi, { projet, faites, releves, connexions }, { paiement }] = await Promise.all([exigerMembre(), espace(), searchParams]);
   if (!moi.abonne) {
     if (paiement !== "ok") redirect("/tarifs");
     return <Confirmation email={EDITEUR.email} />;
   }
   const paye = paiement === "ok" && <Noter etape="paye" />;
-  if (!projet) return <><h1 className="moyen">Bienvenue</h1>{paye}<ReprendrePlan vide /></>;
-  // Le palier en cours est le premier non terminé à partir du point de départ déclaré.
-  const i = Math.max(DEPART[projet.etape], 0);
-  const palier = PALIERS.slice(i).find((p) => p.taches.some((t) => !faites.includes(t.id))) ?? PALIERS[PALIERS.length - 1];
-  const n = palier.taches.filter((t) => faites.includes(t.id)).length;
-  const prix = projet.prix || 19, idee = ideeRetenue(projet);
-  return <>
-    {paye}
-    <ReprendrePlan vide={false} />
-    {idee && <section className="bloc vedette"><div className="pile"><small className="etiquette">Ton SaaS</small><h1 className="moyen">{idee.nom}</h1><p>{idee.pitch}</p></div>
-      <div className="rang"><Copier texte={promptCreation(idee, projet.profil)} libelle="Copier mon prompt" fort /><Link className="bouton clair" href="/app/prompt">Lire le prompt</Link><Link className="bouton clair" href="/app/idees">Voir mes idées</Link></div></section>}
-    <div className="pile">{idee ? <h2>Étape en cours : {palier.nom}</h2> : <h1 className="moyen">{palier.nom}</h1>}<p>{palier.but}</p></div>
+  if (!connexions.length) return <>{paye}
+    <div className="pile"><h1>Branche ton Claude</h1><p>Quatre étapes, une seule fois. Après, tu lui parles et il s&apos;occupe du reste.</p></div><Veille /><Guide />
+  </>;
+  const branche = <Noter etape="branche" />;
+  const idee = ideeRetenue(projet);
+  if (!projet || !idee || !choisie(projet, faites)) return <>{paye}{branche}
+    <div className="pile"><h1>C&apos;est branché. Parle-lui.</h1><p>Écris cette phrase dans une nouvelle conversation Claude. Il te pose ses questions, et ton SaaS s&apos;affiche ici.</p></div><MaPhrase />
+    <section className="bloc"><h2>Pour que Claude construise et mette en ligne</h2><p>Branche aussi GitHub et Vercel. Tu peux le faire maintenant ou quand Claude te le demande.</p><div><Link className="bouton clair" href="/app/connecteur">Voir comment faire</Link></div></section>
+  </>;
+  const e = etapeChantier(faites), n = CHANTIER.filter((x) => faites.includes(x.id)).length, { palier, taches } = tachesDuMoment(faites), dernier = releves[releves.length - 1];
+  return <>{paye}{branche}
+    <div className="pile"><h1>{idee.nom}</h1><p>{idee.pitch}</p></div>
+    <MaPhrase reprise />
     <div className="colonnes">
-      <section className="bloc"><h2>À faire maintenant</h2><div className="jauge" role="progressbar" aria-label="Avancement du palier" aria-valuemin={0} aria-valuemax={palier.taches.length} aria-valuenow={n}><i style={{ width: `${(n / palier.taches.length) * 100}%` }} /></div>
-        <ul>{palier.taches.map((t) => <Tache key={t.id} t={t} faite={faites.includes(t.id)} />)}</ul>
-      </section>
-      <section className="bloc"><h2>Ton objectif</h2><p>{euros(projet.objectif ?? 1000)} par mois, soit <span className="cle">{clientsPour(projet.objectif ?? 1000, prix)!.toLocaleString("fr-FR")} clients</span> à {prixAffiche(prix)}.</p><p className="petit doux">{projet.offre}, pour {projet.cible}</p><p><Link href="/diagnostic">Refaire mon plan</Link></p></section>
+      <section className="bloc"><h2>{e ? `Étape ${n + 1} sur ${CHANTIER.length}` : "Construction terminée"}</h2>
+        <div className="jauge" role="progressbar" aria-label="Construction" aria-valuemin={0} aria-valuemax={CHANTIER.length} aria-valuenow={n}><i style={{ width: `${(n / CHANTIER.length) * 100}%` }} /></div>
+        <ul className="etapes-c">{CHANTIER.map((x) => { const ok = faites.includes(x.id); return <li key={x.id} className={ok ? "ok" : x === e ? "encours" : ""}><i>{ok && <Coche />}</i>{x.titre}{ok && <span className="saut"> (fait)</span>}</li>; })}</ul></section>
+      <section className="bloc"><h2>Tes clients</h2><p>{palier.nom} : {palier.but}</p><ul>{(taches.length ? taches : palier.taches).slice(0, 3).map((t) => <Tache key={t.id} t={t} faite={faites.includes(t.id)} />)}</ul></section>
     </div>
-    <section className="ecart"><h2>Tes stratégies pour commencer</h2><Registre liste={recommander(projet, STRATEGIES)} /></section>
+    <section className="bloc"><h2>Ton objectif</h2><dl className="faits"><div><dt>Par mois</dt><dd>{euros(projet.objectif ?? 1000)}</dd></div><div><dt>Ton prix</dt><dd>{prixAffiche(idee.prix)}</dd></div><div><dt>Ça représente</dt><dd>{clientsPour(projet.objectif ?? 1000, idee.prix)!.toLocaleString("fr-FR")} clients</dd></div>{dernier && <div><dt>Aujourd&apos;hui</dt><dd>{euros(dernier.mrr)}, {dernier.clients.toLocaleString("fr-FR")} clients</dd></div>}</dl>
+      {!dernier && <p className="petit doux">Dis à Claude « note mes chiffres du mois », et ils s&apos;affichent ici.</p>}</section>
   </>;
 }

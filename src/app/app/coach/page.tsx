@@ -9,7 +9,7 @@ export default async function P() {
   await exigerAbonne();
   const { modele } = await coach();
   const titre = <div className="pile"><h1 className="moyen qui"><Portrait taille={48} />{COACH}</h1><p>Ton coach est une intelligence artificielle. Il connaît ton idée, tes tâches et tes chiffres, et il peut se tromper.</p></div>;
-  if (!modele) return <>{titre}<section className="bloc"><h2>Pas encore ouvert</h2><p>Le coach n'est pas inclus dans l'offre pour l'instant. En attendant, ton prompt, tes paliers et les stratégies sont prêts.</p></section></>;
+  if (!modele) return <>{titre}<section className="bloc"><h2>Pas encore ouvert</h2><p>Le coach n'est pas inclus dans l'offre pour l'instant. En attendant, demande à Claude : il a toute la méthode.</p></section></>;
   const supabase = await supabaseServeur();
   const [m, s] = await Promise.all([
     supabase.from("messages_coach").select("role, contenu").order("id", { ascending: false }).limit(40),

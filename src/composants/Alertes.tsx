@@ -7,7 +7,7 @@ import { supabaseNavigateur } from "@/lib/supabase/navigateur";
 type Etat = "attente" | "iphone" | "absent" | "bloque" | "coupe" | "actif";
 const TEXTES: Record<Etat, string> = {
   attente: "Un instant…",
-  iphone: "Sur iPhone, ouvre cette page dans Safari, touche Partager, puis « Sur l'écran d'accueil ». Ouvre ensuite TrendsMRR depuis cette icône et reviens ici.",
+  iphone: "Sur iPhone, ouvre cette page dans Safari, touche Partager, puis « Sur l'écran d'accueil ». Ouvre ensuite TrendsMRR depuis cette icône et reviens ici.",
   absent: "Ce navigateur ne sait pas recevoir de notifications. Essaie avec Chrome ou Safari.",
   bloque: "Les notifications de ce site sont bloquées. Autorise-les dans les réglages du navigateur, puis recharge la page.",
   coupe: "Reçois une notification dès que quelqu'un arrive sur le site, même quand cette page est fermée.",

@@ -42,15 +42,17 @@ export async function exigerAdmin() {
 
 export const espace = cache(async () => {
   const supabase = await supabaseServeur();
-  const [projet, progression, releves] = await Promise.all([
+  const [projet, progression, releves, acces] = await Promise.all([
     supabase.from("projets").select("offre, cible, etape, prix, clients, heures, canal, frein, objectif, idee, profil").maybeSingle(),
     supabase.from("progression").select("tache"),
     supabase.from("releves").select("mois, mrr, clients").order("mois", { ascending: false }).limit(12),
+    supabase.from("connecteur_acces").select("id, nom, cree_le, vu_le").order("cree_le", { ascending: false }),
   ]);
-  for (const r of [projet, progression, releves]) if (r.error) throw new Error(r.error.message);
+  for (const r of [projet, progression, releves, acces]) if (r.error) throw new Error(r.error.message);
   return {
     projet: projet.data ? ({ ...projet.data, prix: Number(projet.data.prix) } as Projet) : null,
     faites: (progression.data ?? []).map((l) => l.tache as string),
     releves: (releves.data ?? []).map((r) => ({ mois: r.mois as string, mrr: Number(r.mrr), clients: r.clients as number })).reverse(),
+    connexions: (acces.data ?? []) as { id: string; nom: string; cree_le: string; vu_le: string | null }[],
   };
 });

@@ -1,21 +1,19 @@
-/** Les écrans du questionnaire, dans l'ordre, avec le nom affiché dans l'admin. */
-export const ECRANS = {
-  passion: "1. Univers", client: "2. Client visé", heures: "3. Temps par semaine", outil: "4. Outil d'IA", style: "5. Style de l'app", objectif: "6. Objectif par mois",
-  construction: "Création du plan", compte: "Créer son compte",
-} as const;
+/** Les écrans du tunnel, dans l'ordre, avec le nom affiché dans l'admin. */
+export const ECRANS = { depart: "1. Point de départ", claude: "2. Compte Claude", objectif: "3. Objectif par mois", demo: "4. Démonstration" } as const;
 export type Pas = keyof typeof ECRANS;
 export const PARCOURS = Object.keys(ECRANS) as Pas[];
 
 /** Tout le chemin, de l'arrivée au paiement. L'ordre décide où une visite s'est arrêtée. */
 export const TUNNEL: { groupe: string; etapes: [string, string][] }[] = [
   { groupe: "Arrivée", etapes: [["page:/", "Page d'accueil"]] },
-  { groupe: "Questionnaire", etapes: PARCOURS.map((p) => [`ecran:${p}`, ECRANS[p]]) },
-  { groupe: "Paiement", etapes: [["offres", "Écran des prix, sans compte"], ["email:offres", "E-mail demandé avant de payer"], ["offres:compte", "Écran des prix, connecté"], ["payer", "Page de carte Stripe ouverte"], ["paye", "Paiement réussi"]] },
+  { groupe: "Tunnel", etapes: PARCOURS.map((p) => [`ecran:${p}`, ECRANS[p]]) },
+  { groupe: "Paiement", etapes: [["offres", "Écran des prix, sans compte"], ["offres:compte", "Écran des prix, connecté"], ["email:offres", "E-mail demandé avant de payer"], ["payer", "Page de carte Stripe ouverte"], ["paye", "Paiement réussi"]] },
+  { groupe: "Connecteur", etapes: [["branche", "Claude branché"]] },
 ];
 export const ORDRE = TUNNEL.flatMap((g) => g.etapes.map(([e]) => e));
 
 /** D'où vient une inscription. */
-export const ORIGINES = { diagnostic: "Pendant le questionnaire", offres: "Depuis l'écran des prix", connexion: "Page de connexion" } as const;
+export const ORIGINES = { offres: "Au moment de payer", connexion: "Page de connexion" } as const;
 export type Origine = keyof typeof ORIGINES;
 
 export const ETAPE_VALIDE = /^[a-z]+(:[a-z0-9/_-]{1,80})?$/;
