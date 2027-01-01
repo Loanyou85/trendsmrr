@@ -10,8 +10,8 @@ const mono = Geist_Mono({ subsets: ["latin"], variable: "--mono", display: "swap
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   alternates: { canonical: "./" },
-  title: { default: "TrendsMRR : lance ton SaaS, même sans idée", template: "%s · TrendsMRR" },
-  description: "Réponds à six questions, puis débloque ton idée de SaaS, le prompt qui la crée avec l'IA et les stratégies pour trouver tes clients.",
+  title: { default: "TrendsMRR : lance ton SaaS, avec ou sans idée", template: "%s · TrendsMRR" },
+  description: "Réponds à six questions, puis débloque ton plan : une idée de SaaS ou la tienne, le prompt qui la crée avec l'IA et les stratégies pour trouver tes clients.",
 };
 export const viewport: Viewport = { themeColor: "#030509" };
 
