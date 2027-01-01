@@ -4,10 +4,10 @@ import { calme } from "./Anime";
 import { Coche } from "./Icones";
 import { Symbole } from "./Symbole";
 
-/** Avance d'un cran à intervalle régulier, seulement quand la scène est à l'écran. */
-function useBoucle(crans: number, ms: number) {
+/** Avance d'un cran à intervalle régulier, seulement quand la scène est à l'écran. `depart` : cran affiché avant que ça bouge. */
+function useBoucle(crans: number, ms: number, depart = 0) {
   const ref = useRef<HTMLDivElement>(null);
-  const [n, setN] = useState(0);
+  const [n, setN] = useState(depart);
   useEffect(() => {
     if (calme()) { const t = setTimeout(() => setN(crans - 1)); return () => clearTimeout(t); }
     let id: ReturnType<typeof setInterval> | undefined;
@@ -36,17 +36,17 @@ export function Saisie() {
 }
 
 export function SceneReponse() {
-  const [ref, n] = useBoucle(6, 850);
+  const [ref, n] = useBoucle(6, 850, 5);
   return <div className="apercu bulles" ref={ref} aria-hidden="true">{n < 1 ? <p className="points"><i /><i /><i /></p> : <p>Tu aimes le sport et tu as dix heures par semaine ? J&apos;ai trois idées pour toi.</p>}{n > 2 && <p className="moi">Montre-moi</p>}</div>;
 }
 const TACHES = ["Page d'accueil", "Connexion", "Première fonction", "Paiement par carte"];
 export function SceneTaches() {
-  const [ref, n] = useBoucle(6, 800);
+  const [ref, n] = useBoucle(6, 800, 5);
   return <div className="apercu" ref={ref} aria-hidden="true">{TACHES.map((t, i) => <span key={t} className={`case${i < n ? " on" : ""}`}><i>{i < n && <Coche />}</i>{t}</span>)}</div>;
 }
 const VISITES = [40, 74, 96, 132, 171, 214, 268, 305], VENTES = [0, 0, 1, 1, 2, 3, 4, 6];
 export function SceneChiffres() {
-  const [ref, n] = useBoucle(11, 420);
+  const [ref, n] = useBoucle(11, 420, 10);
   const k = Math.min(7, n), y = (v: number) => 62 - (v / 305) * 54;
   return <div className="apercu" ref={ref} aria-hidden="true"><div className="compteurs"><span>Visites<b className="nombre">{VISITES[k]}</b></span><span>Ventes<b className="nombre">{VENTES[k]}</b></span><span>Revenu<b className="nombre">{VENTES[k] * 19} €</b></span></div>
     <svg viewBox="0 0 224 70"><polyline points={VISITES.slice(0, k + 1).map((v, i) => `${i * 31 + 3},${y(v)}`).join(" ")} fill="none" stroke="#4b8dff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /><circle cx={k * 31 + 3} cy={y(VISITES[k])} r="5" fill="#fff" stroke="#2b74ff" strokeWidth="3" /></svg><small>Exemple</small></div>;

@@ -1,13 +1,14 @@
 import { coach } from "@/lib/coach";
 import Link from "next/link";
 import { Page } from "@/composants/Cadre";
+import { Exemple } from "@/composants/Exemple";
 import { Fleche } from "@/composants/Icones";
-import { Projection } from "@/composants/Projection";
 import { Nuage, Saisie, SceneChiffres, SceneReponse, SceneTaches } from "@/composants/Vitrine";
 import { prixAffiche } from "@/lib/calculs";
+import { MONTRE } from "@/lib/montre";
 import { PALIERS } from "@/lib/paliers";
 import { STRATEGIES } from "@/lib/strategies";
-import { OFFRES, prixDe } from "@/lib/tarifs";
+import { economie, MENTION_TVA, OFFRES, parJour, prixDe } from "@/lib/tarifs";
 
 const TARIF = `Oui. Tu réponds d'abord à six questions, puis tu débloques ton plan : tes idées, ton prompt, les stratégies et la suite. L'accès coûte ${OFFRES.map((o) => `${prixAffiche(prixDe(o)!)} pour ${o.nom}`).join(", ")}.`;
 const QUESTIONS = [
@@ -19,6 +20,8 @@ const QUESTIONS = [
   ["Comment j'arrête ?", "Depuis ton compte, en ligne. Tu gardes l'accès jusqu'à la fin de la période déjà payée."],
 ];
 
+const PRIX = [...OFFRES].reverse();
+const MOIS = PRIX.find((o) => o.mois === 1)!;
 const OUTILS = ["Lovable", "Cursor", "Claude Code", "Bolt", "v0", "Replit", "Framer", "Webflow"];
 
 export default async function Accueil() {
@@ -29,13 +32,18 @@ export default async function Accueil() {
         <h1><span>Zéro idée. Zéro code.</span><em>Lance ton SaaS quand même.</em></h1>
         <p className="accroche">On te trouve l&apos;idée. On écrit le prompt qui crée ton app avec l&apos;IA. Et on te montre où sont tes premiers clients.</p>
         <Link className="bouton gros" href="/diagnostic">Trouver mon idée <Fleche /></Link>
-        <p className="petit doux">6 questions, puis tu débloques ton plan dès {prixAffiche(Math.min(...OFFRES.map((o) => prixDe(o)!)))}.</p>
+        <p className="petit doux">6 questions, puis ton plan à partir de {prixAffiche(prixDe(MOIS)!)} pour 1&nbsp;mois. Renouvelé chaque mois, tu arrêtes en ligne quand tu veux.</p>
         <Saisie />
       </section>
 
       <section className="defilant" aria-label="Outils compatibles">
         <p className="doux petit">Ton prompt se colle dans l&apos;outil que tu utilises déjà</p>
         <div><ul>{OUTILS.map((o) => <li key={o}>{o}</li>)}</ul><ul aria-hidden="true">{OUTILS.map((o) => <li key={o}>{o}</li>)}</ul></div>
+      </section>
+
+      <section className="cadre section ecart">
+        <div className="titre-centre"><h2>Regarde ce que tu reçois</h2><p>Voici un exemple. Le tien est fait avec tes réponses.</p></div>
+        <div className="etroit"><Exemple e={MONTRE} /></div>
       </section>
 
       <section className="cadre section ecart">
@@ -53,14 +61,21 @@ export default async function Accueil() {
       </section>
 
       <section className="cadre section ecart">
-        <div className="titre-centre"><h2>Et si ton prix était trop bas ?</h2><p>Bouge les curseurs avec tes chiffres : l&apos;écart se creuse tout seul.</p></div>
-        <Projection />
-      </section>
-
-      <section className="cadre section ecart">
         <div className="titre-centre"><h2>Plus jamais « je poste quoi aujourd&apos;hui ? »</h2><p>{STRATEGIES.length} stratégies prêtes. Ton plan en choisit une, les autres attendent.</p></div>
         <Nuage taches={STRATEGIES.map((s) => s.titre)} />
         <p className="centre-texte"><Link href="/strategies">Voir les {STRATEGIES.length} stratégies</Link></p>
+      </section>
+
+      <section className="cadre section ecart" id="prix">
+        <div className="titre-centre"><h2>Un accès complet, trois durées</h2><p>Tout est inclus dans chaque durée. Seul le prix par jour change.</p></div>
+        <ul className="grille-prix">{PRIX.map((o) => <li key={o.id} className={o.id === "annuel" ? "phare" : ""}>
+          <h3>{o.nom}{economie(o) > 0 && <mark>−{economie(o)} %</mark>}</h3>
+          <p className="nombre">{prixAffiche(prixDe(o)!)}</p>
+          <small>débités en une fois, soit {prixAffiche(parJour(o))} par jour</small>
+          <small>Renouvelé {o.mois === 1 ? "chaque mois" : `tous les ${o.mois} mois`}</small>
+        </li>)}</ul>
+        <p className="petit doux centre-texte">Le renouvellement se fait au même prix, jusqu&apos;à ce que tu l&apos;arrêtes en ligne. Tu gardes l&apos;accès jusqu&apos;à la fin de la période payée. Réductions calculées par rapport au prix mensuel. {MENTION_TVA}.</p>
+        <p className="centre-texte"><Link className="bouton gros" href="/diagnostic">Trouver mon idée <Fleche /></Link></p>
       </section>
 
       <section className="cadre section ecart questions">
