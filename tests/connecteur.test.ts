@@ -3,7 +3,6 @@ import assert from "node:assert/strict";
 import { adresseRetour, lireDemande, metadonnees, nomDuRetour, ressource, retourAdmis, suiteAdmise } from "../src/lib/connecteur/oauth.ts";
 import { CHANTIER, cahier, etapeChantier } from "../src/lib/chantier.ts";
 import { IDEES } from "../src/lib/idees.ts";
-import { lireDepart, phrase } from "../src/lib/depart.ts";
 
 const CLAUDE = "https://claude.ai/api/mcp/auth_callback", DEFI = "a".repeat(43);
 test("connexion : seuls Claude et l'ordinateur de la personne peuvent recevoir un code", () => {
@@ -29,11 +28,6 @@ test("connexion : adresses publiées et suite après e-mail", () => {
 test("construction : huit étapes, dans l'ordre, avec un cahier complet", () => {
   assert.equal(etapeChantier([])?.id, "chantier-1"); assert.equal(etapeChantier(CHANTIER.map((e) => e.id)), undefined);
   for (const i of IDEES) { const c = cahier(i, undefined); assert.ok(c.includes(i.nom) && !/undefined|null|NaN/.test(c), i.id); }
-});
-test("première phrase : elle suit les réponses, et rien d'autre n'est relu", () => {
-  assert.match(phrase({ depart: "zero", objectif: 100000 }), /zéro idée.*100 000 € par mois/);
-  assert.match(phrase({ depart: "precise", objectif: 3000 }), /déjà mon idée/);
-  assert.equal(lireDepart({ depart: "x", objectif: 3000 }), null); assert.equal(lireDepart(null), null); assert.equal(lireDepart({ depart: "zero", objectif: 1 }), null);
 });
 import * as dire from "../src/lib/connecteur/dire.ts";
 import { ideesPour, projetDepuis } from "../src/lib/idees.ts";

@@ -1,12 +1,6 @@
-/** Les écrans du tunnel, dans l'ordre, avec le nom affiché dans l'admin. */
-export const ECRANS = { depart: "1. Point de départ", claude: "2. Compte Claude", objectif: "3. Objectif par mois", demo: "4. Démonstration" } as const;
-export type Pas = keyof typeof ECRANS;
-export const PARCOURS = Object.keys(ECRANS) as Pas[];
-
 /** Tout le chemin, de l'arrivée au paiement. L'ordre décide où une visite s'est arrêtée. */
 export const TUNNEL: { groupe: string; etapes: [string, string][] }[] = [
   { groupe: "Arrivée", etapes: [["page:/", "Page d'accueil"]] },
-  { groupe: "Tunnel", etapes: PARCOURS.map((p) => [`ecran:${p}`, ECRANS[p]]) },
   { groupe: "Paiement", etapes: [["offres", "Écran des prix, sans compte"], ["offres:compte", "Écran des prix, connecté"], ["email:offres", "E-mail demandé avant de payer"], ["payer", "Page de carte Stripe ouverte"], ["paye", "Paiement réussi"]] },
   { groupe: "Connecteur", etapes: [["branche", "Claude branché"]] },
 ];

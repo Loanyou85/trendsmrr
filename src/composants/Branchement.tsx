@@ -1,14 +1,12 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { CLE_DEPART, lireDepart, phrase, type Depart } from "@/lib/depart";
+import { PHRASE } from "@/lib/site";
 import { Copier } from "./Copier";
 
 export function MaPhrase({ reprise }: { reprise?: boolean }) {
-  const [d, setD] = useState<Depart | null>(null);
-  useEffect(() => { try { const x = lireDepart(JSON.parse(localStorage.getItem(CLE_DEPART) ?? "null")); queueMicrotask(() => setD(x)); } catch { /* rien à reprendre */ } }, []);
-  const t = reprise ? "On continue mon SaaS avec TrendsMRR." : phrase(d);
-  return <div className="ma-phrase"><p className="toi">{t}</p><div className="rang"><Copier texte={t} libelle="Copier la phrase" /><a className="bouton" href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">Ouvrir Claude</a></div></div>;
+  const t = reprise ? "On continue mon SaaS avec TrendsMRR." : PHRASE;
+  return <div className="ma-phrase"><p className="toi">{t}</p>{!reprise && <p>Tu as déjà une idée, ou un autre montant en tête&nbsp;? Change la phrase, Claude s&apos;adapte.</p>}<div className="rang"><Copier texte={t} libelle="Copier la phrase" /><a className="bouton" href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">Ouvrir Claude</a></div></div>;
 }
 /** Tant que Claude n'est pas branché, la page regarde toute seule si c'est fait. */
 export function Veille() {

@@ -3,7 +3,7 @@ const config: NextConfig = {
   poweredByHeader: false,
   // Les anciennes adresses sont dans des vidéos déjà publiées.
   async redirects() {
-    return [{ source: "/diagnostic", destination: "/demarrer", permanent: true }, ...["idees", "prompt", "paliers", "prix", "chiffres"].map((x) => ({ source: `/app/${x}`, destination: "/app", permanent: false }))];
+    return [{ source: "/diagnostic", destination: "/tarifs", permanent: false }, { source: "/demarrer", destination: "/tarifs", permanent: false }, ...["idees", "prompt", "paliers", "prix", "chiffres"].map((x) => ({ source: `/app/${x}`, destination: "/app", permanent: false }))];
   },
   async headers() {
     return [{ source: "/:path*", headers: [

@@ -6,12 +6,11 @@ import { Coche, Envoyer, Plus } from "@/composants/Icones";
 import { Symbole } from "@/composants/Symbole";
 import { prixAffiche } from "@/lib/calculs";
 import { CHANTIER } from "@/lib/chantier";
-import { phrase } from "@/lib/depart";
+import { PHRASE } from "@/lib/site";
 import { STRATEGIES } from "@/lib/strategies";
 import { MENTION_TVA, OFFRES, prixDe } from "@/lib/tarifs";
 
 const PRIX = [...OFFRES].reverse();
-const PHRASE = phrase({ depart: "zero", objectif: 100000 }).replace(/(?<=\d) (?=[\d€])/g, "\u00a0");
 const QUESTIONS = [
   ["Il faut savoir coder ?", "Non. Tu parles à Claude avec tes mots, et c'est lui qui écrit le code. TrendsMRR lui dit quoi faire, dans quel ordre, et quand vérifier."],
   ["Et si je n'ai aucune idée ?", "C'est le point de départ. Claude te pose cinq questions, puis te propose trois SaaS avec le client, le problème et un prix de départ."],
@@ -22,10 +21,10 @@ const QUESTIONS = [
   ["TrendsMRR voit mes conversations ?", "Non. Claude envoie à TrendsMRR seulement ce qui sert à ton projet : tes réponses, ton idée, tes étapes et les chiffres que tu lui demandes de noter. Tu peux couper l'accès quand tu veux."],
   ["Comment j'arrête ?", "Depuis ton compte, en ligne. Tu gardes l'accès jusqu'à la fin de la période déjà payée, et ton SaaS reste à toi."],
 ];
-const POURQUOI = [
-  ["Tu n'as pas d'idée", "Claude te pose cinq questions, puis te propose trois SaaS. Pour chacun, tu as le client, le problème à régler et un prix de départ."],
-  ["Tu ne sais pas coder", "Tu parles avec tes mots. Claude écrit le code, vérifie que ça marche et met en ligne. Tu as une adresse à partager."],
-  ["Tu ne sais pas vendre", "Chaque jour, une seule action pour trouver des clients, avec le message déjà préparé. Tu n'as plus qu'à l'envoyer."],
+const POURQUOI: [string, React.ReactNode][] = [
+  ["Tu n'as pas d'idée", <>Claude te pose <strong>cinq questions</strong>, puis te propose <strong>trois SaaS</strong>. Pour chacun, tu as <strong>le client, le problème à régler et un prix de départ</strong>.</>],
+  ["Tu ne sais pas coder", <>Tu parles <strong>avec tes mots</strong>. <strong>Claude écrit le code</strong>, vérifie que ça marche et <strong>met en ligne</strong>. Tu as une adresse à partager.</>],
+  ["Tu ne sais pas vendre", <>Chaque jour, <strong>une seule action</strong> pour trouver des clients, avec <strong>le message déjà préparé</strong>. Tu n&apos;as plus qu&apos;à l&apos;envoyer.</>],
 ];
 const ETAPES: [string, string, string[]][] = [
   ["questions", "Les bonnes questions", ["Ton univers, ton client, ton temps, ton style", "Cinq questions, une par une", "Ton objectif devient un nombre de clients"]],
@@ -42,17 +41,17 @@ export default function Accueil() {
       <p className="avec"><span><Symbole taille={13} /> Connecteur MCP</span><i aria-hidden="true">·</i><span>Fonctionne avec <strong>Claude</strong>, <strong>GitHub</strong>, <strong>Vercel</strong> et <strong>Stripe</strong></span></p>
       <h1>Lance ton SaaS <mark>en parlant à Claude</mark></h1>
       <p className="sous-titre">Le connecteur qui trouve ton idée, puis construit et met en ligne ton SaaS directement dans <strong>ton Claude</strong></p>
-      <div className="appel"><Link className="bouton gros" href="/demarrer">{ACTION}</Link><p>Même sans idée · Même sans savoir coder</p></div>
+      <div className="appel"><Link className="bouton gros" href="/tarifs">{ACTION}</Link><p>Même sans idée · Même sans savoir coder</p></div>
       <ul className="pourquoi">{POURQUOI.map(([t, x]) => <li key={t}><h3>{t}</h3><p>{x}</p></li>)}</ul>
     </div></section>
 
     <section className="cadre" id="comment" aria-labelledby="t-comment">
       <Fil>
         <div className="titre-centre noeud"><p className="surtitre">Comment ça marche</p><h2 id="t-comment">Demande à Claude</h2></div>
-        <div className="invite noeud"><p>{PHRASE}</p><div aria-hidden="true"><Plus /><span>Claude</span><b><Envoyer /></b></div></div>
+        <div className="invite noeud"><p>{PHRASE.replace(/(?<=\d) (?=[\d€])/g, "\u00a0")}</p><div aria-hidden="true"><Plus /><span>Claude</span><b><Envoyer /></b></div></div>
         <div className="titre-centre noeud"><span className="sceau" aria-hidden="true"><Symbole taille={28} /></span><h2>TrendsMRR fait <mark>le reste</mark></h2></div>
         <ol className="etapes">{ETAPES.map(([id, t, l], i) => <li key={id} id={id} className="noeud"><b className="numero">{i + 1}</b><div className="texte-e"><h3>{t}</h3><ul>{l.map((x) => <li key={x}><Coche />{x}</li>)}</ul></div>{ECRANS_ACCUEIL[i]}</li>)}</ol>
-        <div className="titre-centre noeud arrivee"><h2>À toi de jouer</h2><p>Trois questions ici, et ta première phrase est prête. Tu branches TrendsMRR <mark>une seule fois</mark>, puis tu parles à Claude.</p><Link className="bouton gros" href="/demarrer">Je branche TrendsMRR</Link></div>
+        <div className="titre-centre noeud arrivee"><h2>À toi de jouer</h2><p>Tu branches TrendsMRR <mark>une seule fois</mark>. Ensuite, tu parles à Claude, et c&apos;est lui qui te pose les questions.</p><Link className="bouton gros" href="/tarifs">Je branche TrendsMRR</Link></div>
       </Fil>
     </section>
 
@@ -64,7 +63,7 @@ export default function Accueil() {
     <section className="cadre final">
       <h2>Ton SaaS commence <mark>par une phrase</mark></h2>
       <p>TrendsMRR guide chaque étape, ton Claude fait le travail avec toi.</p>
-      <Link className="bouton gros" href="/demarrer">{ACTION}</Link>
+      <Link className="bouton gros" href="/tarifs">{ACTION}</Link>
     </section>
   </Page>;
 }
