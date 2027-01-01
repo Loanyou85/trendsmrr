@@ -58,11 +58,10 @@ mark { display: inline; padding: 0 .08em; color: inherit; background: linear-gra
 .pied .note { grid-column: 1 / -1; max-width: none; padding-top: 1.5rem; border-top: 1px solid #2b2b2b; font-size: .875rem; }
 
 /* Accueil */
-.ouverture { margin-top: -80px; padding-block: calc(80px + clamp(2.5rem, 5vw, 3.5rem)) clamp(4rem, 7vw, 6rem); background: var(--halo), var(--blanc); } .ouverture .cadre { display: grid; justify-items: center; text-align: center; }
+.ouverture { margin-top: -80px; padding-block: calc(80px + clamp(2.5rem, 5vw, 3.5rem)) clamp(4.5rem, 8vw, 6.5rem); background: var(--halo), var(--blanc); } .ouverture .cadre { display: grid; justify-items: center; text-align: center; }
 .avec { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem .65rem; max-width: none; font-size: .9375rem; color: #2b2b2b; } .avec span:first-child { display: inline-flex; align-items: center; gap: .4rem; font-weight: 500; } .avec strong { font-weight: 600; } .avec i { color: var(--doux); font-style: normal; } .ouverture mark, .final mark { display: inline-block; } p mark { color: var(--encre); }
 .ouverture h1 { max-width: 56rem; margin-top: 1.5rem; font-size: min(9.6vw, 4.5rem); line-height: 1.04; letter-spacing: -.045em; } .sous-titre { max-width: 42rem; margin-top: 1.5rem; font-size: clamp(1.25rem, 2.3vw, 1.65rem); line-height: 1.35; color: var(--doux); } .sous-titre strong { color: var(--encre); font-weight: 500; }
 .appel { display: grid; gap: .75rem; width: min(100%, 24rem); margin-top: 2.25rem; } .appel p { color: var(--doux); font-size: .9375rem; } .accroche { font-size: clamp(1.125rem, 2vw, 1.3rem); line-height: 1.45; }
-.pourquoi { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; width: 100%; margin-top: clamp(4rem, 7vw, 5.5rem); text-align: left; } .pourquoi li { display: grid; gap: .9rem; align-content: start; padding: 1.75rem; border: 1px solid #efefed; border-radius: 16px; background: var(--blanc); box-shadow: var(--carte); } .pourquoi p { color: var(--doux); font-size: 1.0625rem; line-height: 1.6; } .pourquoi strong { color: var(--encre); font-weight: 700; }
 .surtitre { color: var(--ton) !important; font-size: .75rem !important; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
 .final { display: grid; justify-items: center; gap: 1.25rem; padding-bottom: 6rem; text-align: center; } .final h2 { max-width: 48rem; } .final p { text-wrap: balance; max-width: 36rem; font-size: 1.25rem; color: var(--doux); } .final .bouton { margin-top: .75rem; width: min(100%, 24rem); }
 
@@ -169,7 +168,7 @@ table { width: 100%; border-collapse: collapse; font-size: .9375rem; } th, td { 
 @media (max-width: 860px) {
   .barre nav, .barre .discret { display: none; } .pied .cadre { grid-template-columns: 1fr 1fr; gap: 2rem; } .pied .marque { grid-column: 1 / -1; }
   .etapes > li { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; } .etapes > li > *, .etapes > li:nth-child(even) > .texte-e, .etapes > li:nth-child(even) > .ecran-f, .etapes > li:nth-child(even) > .e-outils { grid-column: 1; grid-row: auto; } .texte-e { background: var(--blanc); padding-block: .5rem; } .texte-e h3 { text-align: center; } .texte-e ul { justify-self: center; }
-  .pourquoi { grid-template-columns: minmax(0, 1fr); } 
+  
 }
 @media (max-width: 360px) { .e-app, .e-app.large { grid-template-columns: minmax(0, 1fr); } .e-app .cote { display: none; } }
 @media (max-width: 560px) { .jours > div { padding: .45rem .35rem; gap: .35rem; } .e-app .appel-o { font-size: 0; } .e-app .appel-o code { font-size: .625rem; } .avec i { display: none; } .e-outils { background: var(--blanc); padding-block: .5rem; } .ecran-f { font-size: .75rem; } .plein, .cote { padding-inline: .6rem; } .cote { padding-inline: .4rem; } .affiche { grid-template-columns: 1fr; } .affiche .factures { grid-column: 1; grid-row: auto; margin-top: .5rem; } .trois { gap: .6rem; }  .arrivee .bouton { width: 100%; } .bouton.gros { padding-inline: 1rem; }  .invite { font-size: 1.0625rem; } .guide > li { padding-left: 0; padding-top: 2.9rem; } .guide > li::before { top: 0; } .pied .cadre { grid-template-columns: 1fr 1fr; } }

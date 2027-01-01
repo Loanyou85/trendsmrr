@@ -21,11 +21,6 @@ const QUESTIONS = [
   ["TrendsMRR voit mes conversations ?", "Non. Claude envoie à TrendsMRR seulement ce qui sert à ton projet : tes réponses, ton idée, tes étapes et les chiffres que tu lui demandes de noter. Tu peux couper l'accès quand tu veux."],
   ["Comment j'arrête ?", "Depuis ton compte, en ligne. Tu gardes l'accès jusqu'à la fin de la période déjà payée, et ton SaaS reste à toi."],
 ];
-const POURQUOI: [string, React.ReactNode][] = [
-  ["Tu n'as pas d'idée", <>Claude te pose <strong>cinq questions</strong>, puis te propose <strong>trois SaaS</strong>. Pour chacun, tu as <strong>le client, le problème à régler et un prix de départ</strong>.</>],
-  ["Tu ne sais pas coder", <>Tu parles <strong>avec tes mots</strong>. <strong>Claude écrit le code</strong>, vérifie que ça marche et <strong>met en ligne</strong>. Tu as une adresse à partager.</>],
-  ["Tu ne sais pas vendre", <>Chaque jour, <strong>une seule action</strong> pour trouver des clients, avec <strong>le message déjà préparé</strong>. Tu n&apos;as plus qu&apos;à l&apos;envoyer.</>],
-];
 const ETAPES: [string, string, string[]][] = [
   ["questions", "Les bonnes questions", ["Ton univers, ton client, ton temps, ton style", "Cinq questions, une par une", "Ton objectif devient un nombre de clients"]],
   ["idee", "Ton idée de SaaS", ["Trois SaaS choisis avec tes réponses", "Pour chacun : le client, le problème, le prix", "Tu as déjà la tienne ? Il part d'elle"]],
@@ -42,7 +37,6 @@ export default function Accueil() {
       <h1>Lance ton SaaS <mark>en parlant à Claude</mark></h1>
       <p className="sous-titre">Le connecteur qui trouve ton idée, puis construit et met en ligne ton SaaS directement dans <strong>ton Claude</strong></p>
       <div className="appel"><Link className="bouton gros" href="/tarifs">{ACTION}</Link><p>Même sans idée · Même sans savoir coder</p></div>
-      <ul className="pourquoi">{POURQUOI.map(([t, x]) => <li key={t}><h3>{t}</h3><p>{x}</p></li>)}</ul>
     </div></section>
 
     <section className="cadre" id="comment" aria-labelledby="t-comment">
