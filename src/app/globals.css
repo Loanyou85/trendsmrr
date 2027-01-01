@@ -50,8 +50,6 @@ svg { flex: none; }
 .ouverture h1 { font-size: clamp(2.7rem, 8vw, 5rem); line-height: 1.02; letter-spacing: -.05em; }
 .ouverture h1 > * { display: block; } .ouverture h1 em { color: transparent; background: linear-gradient(90deg, #fff, #8fbcff 45%, #2b74ff); background-clip: text; -webkit-background-clip: text; padding: 0 .06em .14em; margin-bottom: -.14em; }
 .ouverture .accroche { max-width: 46ch; }
-.fenetre { position: relative; width: 100%; margin-top: clamp(2.5rem, 6vw, 4rem); padding: clamp(1.25rem, 3vw, 2.25rem); text-align: left; background: linear-gradient(180deg, #131316, #09090b); border: 1px solid var(--trait2); border-radius: 22px; box-shadow: var(--reflet), 0 0 0 7px rgb(120 160 255 / .045), 0 -10px 140px -10px rgb(43 116 255 / .45); }
-.fenetre-tete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1.5rem; margin-bottom: 1.75rem; } .fenetre h2 { font-size: clamp(1.45rem, 3vw, 2rem); flex: 1 1 300px; max-width: 16ch; }
 .tuiles { display: flex; gap: .75rem; margin: 0; } .tuiles div { padding: .8rem 1.1rem; border: 1px solid var(--trait); border-radius: 14px; background: var(--verre); min-width: 165px; }
 .tuiles dt { display: flex; align-items: center; gap: .45rem; font-size: .8125rem; color: var(--doux); } .tuiles dt i { width: 8px; height: 8px; border-radius: 9px; background: var(--bleu); } .tuiles dt i.fixe { background: #8c8f98; } .tuiles dd { margin: .15rem 0 0; font-size: 1.5rem; font-weight: 600; letter-spacing: -.035em; }
 .courbe { position: relative; height: clamp(200px, 30vw, 310px); touch-action: pan-y; cursor: crosshair; } .courbe svg { display: block; width: 100%; height: 100%; overflow: visible; }
@@ -59,7 +57,6 @@ svg { flex: none; }
 .courbe > i { position: absolute; pointer-events: none; } .reperage { top: 0; bottom: 0; width: 1px; background: linear-gradient(180deg, rgb(125 176 255 / .6), transparent); }
 .point { width: 14px; height: 14px; margin: -7px; border-radius: 99px; background: #fff; box-shadow: 0 0 0 4px var(--bleu), 0 0 22px 6px rgb(43 116 255 / .65); } .point.fixe { width: 10px; height: 10px; margin: -5px; background: var(--noir); box-shadow: 0 0 0 2px #8c8f98; }
 .axe { display: flex; justify-content: space-between; padding: .9rem 0 0; font-size: .8125rem; color: var(--doux); }
-.reglages { display: grid; gap: 1.4rem 2.25rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin: 2rem 0 1.25rem; padding-top: 1.75rem; border-top: 1px solid var(--trait); }
 
 .reglage { display: grid; gap: .55rem; width: 100%; } .reglage > span { display: flex; justify-content: space-between; gap: 1rem; font-size: .9375rem; color: var(--doux); } .reglage strong { color: var(--blanc); font-weight: 600; } .reglage > .saut { position: absolute; } .reglage .bornes { font-size: .8125rem; } .bornes small { font-size: inherit; }
 input[type=range] { --t: 22px; appearance: none; width: 100%; height: 28px; margin: 0; background: none; cursor: grab; } input[type=range]:active { cursor: grabbing; }
