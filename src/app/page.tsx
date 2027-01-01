@@ -1,6 +1,8 @@
 import { coach } from "@/lib/coach";
+import Image from "next/image";
 import Link from "next/link";
 import { Page } from "@/composants/Cadre";
+import { Contact } from "@/composants/Contact";
 import { Exemple } from "@/composants/Exemple";
 import { Coche, Fleche } from "@/composants/Icones";
 import { Nuage, Saisie, SceneChiffres, SceneReponse, SceneTaches } from "@/composants/Vitrine";
@@ -14,6 +16,7 @@ const TARIF = `Oui. Tu réponds d'abord à six questions, puis tu débloques ton
 const QUESTIONS = [
   ["Il faut savoir coder ?", "Non. Tu colles un prompt dans un outil comme Lovable, Cursor ou Claude Code, et l'IA écrit le code. Si elle s'arrête en route, tu écris « continue »."],
   ["Et si je n'ai aucune idée ?", "C'est le point de départ. Tes réponses servent à choisir trois idées de SaaS : à qui elles servent, à quel prix et où trouver les premiers clients."],
+  ["Et si j'ai déjà mon idée ?", "Tu l'écris dans ton espace : pour qui, quel problème, quelles fonctions. Ton prompt est refait avec elle. Les six questions servent quand même à régler l'outil, le style et ton objectif."],
   ["C'est payant ?", TARIF],
   ["Il y a d'autres frais ?", "Oui, à part de TrendsMRR. L'outil d'IA qui construit ton SaaS a son propre tarif, un nom de domaine se paie à l'année, et Stripe prend une commission sur tes ventes."],
   ["Est-ce que je vais gagner de l'argent ?", "Personne ne peut le garantir. TrendsMRR te donne une méthode et des outils. Le résultat dépend de ton produit, de ton marché et du temps que tu y mets."],
@@ -22,6 +25,11 @@ const QUESTIONS = [
 
 const PRIX = [...OFFRES].reverse();
 const MOIS = PRIX.find((o) => o.mois === 1)!;
+const ECRANS = [
+  ["plan", "Ton SaaS et son prompt", "Espace membre : le SaaS retenu, avec le bouton pour copier son prompt"],
+  ["taches", "Quoi faire cette semaine", "Espace membre : l'étape en cours et ses quatre tâches, dont une cochée"],
+  ["prix", "Ton prix, calculé", "Labo de prix : le calcul montre combien de ventes on peut perdre en passant de 15 à 20 euros"],
+] as const;
 const OUTILS = ["Lovable", "Cursor", "Claude Code", "Bolt", "v0", "Replit", "Framer", "Webflow"];
 
 export default async function Accueil() {
@@ -29,9 +37,9 @@ export default async function Accueil() {
   return (
     <Page>
       <section className="cadre ouverture">
-        <h1><span>Zéro idée. Zéro code.</span><em>Lance ton SaaS quand même.</em></h1>
-        <p className="accroche">On te trouve l&apos;idée. On écrit le prompt qui crée ton app avec l&apos;IA. Et on te montre où sont tes premiers clients.</p>
-        <Link className="bouton gros" href="/diagnostic">Trouver mon idée <Fleche /></Link>
+        <h1><span>Idée ou pas. Zéro code.</span><em>Lance ton SaaS quand même.</em></h1>
+        <p className="accroche">On te trouve l&apos;idée, ou tu apportes la tienne. On écrit le prompt qui crée ton app avec l&apos;IA. Et on te montre où sont tes premiers clients.</p>
+        <Link className="bouton gros" href="/diagnostic">Créer mon plan <Fleche /></Link>
         <p className="petit doux">6 questions, puis ton plan à partir de {prixAffiche(prixDe(MOIS)!)} pour 1&nbsp;mois. Renouvelé chaque mois, tu arrêtes en ligne quand tu veux.</p>
         <Saisie />
       </section>
@@ -66,6 +74,11 @@ export default async function Accueil() {
         <p className="centre-texte"><Link href="/strategies">Voir les {STRATEGIES.length} stratégies</Link></p>
       </section>
 
+      <section className="cadre section ecart">
+        <div className="titre-centre"><h2>L&apos;outil, tel que tu l&apos;ouvres</h2><p>De vraies captures de l&apos;espace membre, remplies avec une idée d&apos;exemple.</p></div>
+        <ul className="ecrans" tabIndex={0} aria-label="Captures de l'espace membre">{ECRANS.map(([f, t, alt]) => <li key={f}><Image src={`/ecrans/${f}.webp`} alt={alt} width={780} height={1380} sizes="(max-width: 760px) 78vw, 320px" /><h3>{t}</h3></li>)}</ul>
+      </section>
+
       <section className="cadre section ecart" id="prix">
         <div className="titre-centre"><h2>Un accès complet, trois durées</h2><p>Chaque durée ouvre exactement la même chose. Seul le prix par jour change.</p></div>
         <ul className="inclus">{contenu(ouvert).map((t) => <li key={t}><Coche />{t}</li>)}</ul>
@@ -76,7 +89,8 @@ export default async function Accueil() {
           <small>Renouvelé {o.mois === 1 ? "chaque mois" : `tous les ${o.mois} mois`}</small>
         </li>)}</ul>
         <p className="petit doux centre-texte">Le renouvellement se fait au même prix, jusqu&apos;à ce que tu l&apos;arrêtes en ligne. Tu gardes l&apos;accès jusqu&apos;à la fin de la période payée. Réductions calculées par rapport au prix mensuel. {MENTION_TVA}.</p>
-        <p className="centre-texte"><Link className="bouton gros" href="/diagnostic">Trouver mon idée <Fleche /></Link></p>
+        <p className="petit doux centre-texte">Le paiement passe par Stripe. Une question avant de payer ? Écris à <Contact />.</p>
+        <p className="centre-texte"><Link className="bouton gros" href="/diagnostic">Créer mon plan <Fleche /></Link></p>
       </section>
 
       <section className="cadre section ecart questions">
@@ -84,7 +98,7 @@ export default async function Accueil() {
         <div>{QUESTIONS.map(([q, r], i) => <details key={q} open={i === 0}><summary>{q}</summary><p>{r}</p></details>)}</div>
       </section>
 
-      <section className="cadre final"><div><h2>Ton idée est à six questions d&apos;ici</h2><Link className="bouton gros" href="/diagnostic">Trouver mon idée <Fleche /></Link></div></section>
+      <section className="cadre final"><div><h2>Ton plan est à six questions d&apos;ici</h2><Link className="bouton gros" href="/diagnostic">Créer mon plan <Fleche /></Link></div></section>
     </Page>
   );
 }

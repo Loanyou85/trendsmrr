@@ -3,9 +3,9 @@ import assert from "node:assert/strict";
 import { clientsPour, simuler, seuilDePerte, recommander } from "../src/lib/calculs.ts";
 import { STRATEGIES } from "../src/lib/strategies.ts";
 import { promptCreation } from "../src/lib/prompt-creation.ts";
-import { IDEES, ideeDe, ideesPour, projetDepuis } from "../src/lib/idees.ts";
+import { IDEES, ideeDe, ideePerso, ideeRetenue, ideesPour, PERSO, projetDepuis } from "../src/lib/idees.ts";
 import { extrait, IDEE_EXEMPLE, premierePhrase } from "../src/lib/exemple.ts";
-import { CLIENTS, clientsDe, OUTILS, PASSIONS, STYLES, validerReponses } from "../src/lib/projet.ts";
+import { CLIENTS, clientsDe, OUTILS, PASSIONS, STYLES, validerMienne, validerReponses } from "../src/lib/projet.ts";
 import { PALIERS } from "../src/lib/paliers.ts";
 import { ETAPE_VALIDE, ORDRE, sourceDe } from "../src/lib/mesures.ts";
 import { economie, OFFRES, parJour, prixDe, RECHARGES, lienPaiement, enVente } from "../src/lib/tarifs.ts";
@@ -76,6 +76,20 @@ test("idées : trois par univers, et un seul prompt complet pour chacune", () =>
     for (const x of [i.nom, i.cible, i.probleme, i.accroche, `${i.prix * 10} € par an`, ...i.fonctions, "# Page de vente", "# Premier pas", "# Paiement", "# Mesure"]) assert.ok(texte.includes(x), x);
     assert.ok(!/undefined|null|NaN/.test(texte));
   }
+});
+test("idée apportée par le membre : nettoyée, retenue, et dans le prompt", () => {
+  const saisie: Record<string, string> = { nom: "  Mon  outil ", pitch: "Il trie tout.", cible: "fleuristes", probleme: "Les commandes se perdent.", prix: "24", fonction1: "Noter une commande", fonction3: "Prévenir le client" };
+  const m = validerMienne((c) => saisie[c])!;
+  assert.deepEqual(m, { nom: "Mon outil", pitch: "Il trie tout.", cible: "fleuristes", probleme: "Les commandes se perdent.", prix: 24, fonctions: ["Noter une commande", "Prévenir le client"] });
+  for (const vide of ["nom", "pitch", "cible", "probleme", "fonction1"]) assert.equal(validerMienne((c) => (c === vide || c === "fonction3" ? " " : saisie[c])), null, vide);
+  for (const prix of ["0", "abc", "1000"]) assert.equal(validerMienne((c) => (c === "prix" ? prix : saisie[c])), null);
+  assert.equal(validerMienne((c) => (c === "nom" ? "x".repeat(500) : saisie[c]))!.nom.length, 60);
+  const r = validerReponses({ passion: "sport", objectif: 5000, heures: 8 })!, p = projetDepuis(ideePerso(m, "sport"), r);
+  assert.equal(p.idee, PERSO); assert.equal(ideeDe(PERSO), undefined);
+  const texte = promptCreation(ideeRetenue({ ...p, profil: { ...r, mienne: m } })!, r);
+  for (const x of [m.nom, m.pitch, m.cible, m.probleme, "24 € par mois", ...m.fonctions, "Déduis les tables"]) assert.ok(texte.includes(x), x);
+  assert.ok(!/undefined|null|NaN|Tables à prévoir/.test(texte));
+  assert.equal(ideeRetenue({ idee: PERSO, profil: r }), undefined); assert.equal(ideeRetenue({ idee: IDEES[0].id, profil: r }), IDEES[0]);
 });
 test("questionnaire : chaque réponse change l'idée ou le prompt", () => {
   for (const p of PASSIONS) {

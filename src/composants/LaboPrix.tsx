@@ -13,7 +13,7 @@ export function LaboPrix({ prix, clients, objectif, offre }: { prix: number; cli
   return <>
     <section className="bloc"><div className="grille-champs">{champ("ancien", "Prix actuel (€ par mois)")}{champ("nouveau", "Prix envisagé (€ par mois)")}{champ("clients", "Clients payants", "1")}</div></section>
     {!ok ? <p className="info">Entre un prix envisagé plus haut que ton prix actuel.</p> : <>
-      <section className="bloc fort" aria-live="polite"><h2>Tu peux perdre {Math.floor(seuil * 100)} % de tes ventes</h2><p>En dessous de ce seuil, tu gagnes au moins autant qu&apos;avant.{c > 0 && ` Sur ${c} clients, ça fait ${perdables}.`}</p></section>
+      <section className="bloc fort" aria-live="polite"><h2>Tu peux perdre {Math.floor(seuil * 100)}&nbsp;% de tes ventes</h2><p>En dessous de ce seuil, tu gagnes au moins autant qu&apos;avant.{c > 0 && ` Sur ${c} clients, ça fait ${perdables}.`}</p></section>
       <section className="bloc"><h2>Pour atteindre {euros(objectif)} par mois</h2><p>{clientsPour(objectif, a)!.toLocaleString("fr-FR")} clients à {prixAffiche(a)}, {clientsPour(objectif, n)!.toLocaleString("fr-FR")} à {prixAffiche(n)}.</p></section>
       <section className="bloc"><h2>L&apos;annonce à envoyer</h2><p>Commence par les nouveaux clients. Envoie ce message aux clients en place seulement quand le nouveau prix a fait ses preuves.</p><p className="modele petit">{annonce}</p><Copier texte={annonce} libelle="Copier l'annonce" /></section>
     </>}

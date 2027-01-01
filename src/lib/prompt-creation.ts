@@ -50,7 +50,7 @@ Note les autres idées dans « plus-tard.md » au lieu de les coder.
 8. Mentions légales, conditions de vente et confidentialité, avec les informations à compléter clairement signalées.
 
 # Données
-Tables à prévoir : ${i.donnees.join(", ")}. Ajoute les utilisateurs et les abonnements.
+${i.donnees.length ? `Tables à prévoir : ${i.donnees.join(", ")}.` : "Déduis les tables des fonctions ci-dessus, et garde-en le moins possible."} Ajoute les utilisateurs et les abonnements.
 Chaque ligne appartient à un compte. Un compte ne lit et ne modifie que ses propres lignes : applique cette règle dans la base de données, pas seulement à l'écran.
 
 # Page de vente

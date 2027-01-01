@@ -76,6 +76,18 @@ export const FREINS = ["monde", "ventes", "prix", "departs"] as const;
 /** Chaque réponse sert : univers, client et temps choisissent l'idée, outil et style entrent dans le prompt, l'objectif trace le chemin. */
 export type Reponses = { passion: Passion; client: string; heures: number; outil: string; style: string; objectif: number };
 
+/** L'idée que le membre apporte lui-même. Elle est rangée dans son profil, à côté de ses réponses. */
+export type Mienne = { nom: string; pitch: string; cible: string; probleme: string; prix: number; fonctions: string[] };
+export const LIMITES = { nom: 60, pitch: 160, cible: 120, probleme: 240, fonction: 140 } as const;
+/** Nettoie l'idée saisie. null s'il manque de quoi écrire le prompt. */
+export function validerMienne(lire: (champ: string) => unknown): Mienne | null {
+  const t = (champ: string, max: number) => String(lire(champ) ?? "").replace(/\s+/g, " ").trim().slice(0, max);
+  const prix = Math.round(Number(lire("prix")));
+  const m = { nom: t("nom", LIMITES.nom), pitch: t("pitch", LIMITES.pitch), cible: t("cible", LIMITES.cible), probleme: t("probleme", LIMITES.probleme), prix,
+    fonctions: [1, 2, 3].map((n) => t(`fonction${n}`, LIMITES.fonction)).filter(Boolean) };
+  return m.nom && m.pitch && m.cible && m.probleme && m.fonctions.length && prix >= 1 && prix <= 999 ? m : null;
+}
+
 /** Nettoie des réponses venues du navigateur. null si elles sont inutilisables. */
 export function validerReponses(x: unknown): Reponses | null {
   if (!x || typeof x !== "object") return null;

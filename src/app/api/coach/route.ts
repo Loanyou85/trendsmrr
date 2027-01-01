@@ -2,7 +2,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { getVercelOidcToken } from "@vercel/oidc";
 import { euros, recommander } from "@/lib/calculs";
 import { coach } from "@/lib/coach";
-import { ideeDe } from "@/lib/idees";
+import { ideeRetenue } from "@/lib/idees";
 import { espace, membre } from "@/lib/membre";
 import { STRATEGIES } from "@/lib/strategies";
 import { supabaseServeur } from "@/lib/supabase/serveur";
@@ -46,7 +46,7 @@ export async function POST(req: Request) {
 
   const historique = (passe.data as { role: "user" | "assistant"; contenu: string }[]).reverse();
   while (historique[0]?.role === "assistant") historique.shift();
-  const contexte = projet ? `<projet>${JSON.stringify({ ...projet, idee: ideeDe(projet.idee), taches_faites: faites, chiffres: releves.map((r) => `${r.mois.slice(0, 7)} : ${euros(r.mrr)}, ${r.clients} clients`), strategies_conseillees: recommander(projet, STRATEGIES).map((s) => s.titre) })}</projet>` : "La personne n'a pas encore rempli son plan.";
+  const contexte = projet ? `<projet>${JSON.stringify({ ...projet, idee: ideeRetenue(projet), taches_faites: faites, chiffres: releves.map((r) => `${r.mois.slice(0, 7)} : ${euros(r.mrr)}, ${r.clients} clients`), strategies_conseillees: recommander(projet, STRATEGIES).map((s) => s.titre) })}</projet>` : "La personne n'a pas encore rempli son plan.";
 
   const annuler = new AbortController();
   const params = {

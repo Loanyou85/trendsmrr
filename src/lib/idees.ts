@@ -1,5 +1,5 @@
 import type { Projet } from "./calculs";
-import type { Passion, Reponses } from "./projet";
+import type { Mienne, Passion, Reponses } from "./projet";
 import type { Canal } from "./strategies";
 
 /** Idées de SaaS. À n'importer que côté serveur : elles font partie de l'accès payant. */
@@ -94,6 +94,12 @@ export function ideesPour(r: Pick<Reponses, "passion" | "heures"> & { client?: s
   return visee ? [visee, ...suite.filter((i) => i !== visee)] : suite;
 }
 export const ideeDe = (id: string | null | undefined) => IDEES.find((i) => i.id === id);
+/** L'identifiant réservé à l'idée apportée par le membre. */
+export const PERSO = "perso";
+export const ideePerso = (m: Mienne, passion: Passion): Idee => ({ ...m, id: PERSO, passion, canal: "direct", effort: 1, donnees: [], accroche: m.pitch });
+/** L'idée retenue par le membre : la sienne, ou une du catalogue. */
+export const ideeRetenue = (p: Pick<Projet, "idee" | "profil"> | null | undefined) =>
+  p?.idee === PERSO ? (p.profil?.mienne && ideePerso(p.profil.mienne, p.profil.passion)) : ideeDe(p?.idee);
 /** Ce que le reste de l'espace lit : offre, client et prix viennent de l'idée retenue. */
 export const projetDepuis = (i: Idee, r: Reponses): Projet => ({
   offre: i.nom, cible: i.cible, etape: "idee", prix: i.prix, clients: 0, heures: r.heures, canal: i.canal,

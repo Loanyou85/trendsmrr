@@ -9,7 +9,7 @@ import { Tache } from "@/composants/Tache";
 import { clientsPour, euros, prixAffiche, recommander } from "@/lib/calculs";
 import { espace, exigerMembre } from "@/lib/membre";
 import { EDITEUR } from "@/lib/editeur";
-import { ideeDe } from "@/lib/idees";
+import { ideeRetenue } from "@/lib/idees";
 import { PALIERS } from "@/lib/paliers";
 import { promptCreation } from "@/lib/prompt-creation";
 import { STRATEGIES } from "@/lib/strategies";
@@ -27,7 +27,7 @@ export default async function Semaine({ searchParams }: { searchParams: Promise<
   const i = Math.max(DEPART[projet.etape], 0);
   const palier = PALIERS.slice(i).find((p) => p.taches.some((t) => !faites.includes(t.id))) ?? PALIERS[PALIERS.length - 1];
   const n = palier.taches.filter((t) => faites.includes(t.id)).length;
-  const prix = projet.prix || 19, idee = ideeDe(projet.idee);
+  const prix = projet.prix || 19, idee = ideeRetenue(projet);
   return <>
     {paye}
     <ReprendrePlan vide={false} />
