@@ -2,7 +2,6 @@ import { coach } from "@/lib/coach";
 import Image from "next/image";
 import Link from "next/link";
 import { Page } from "@/composants/Cadre";
-import { Contact } from "@/composants/Contact";
 import { Exemple } from "@/composants/Exemple";
 import { Coche, Fleche } from "@/composants/Icones";
 import { Nuage, Saisie, SceneChiffres, SceneReponse, SceneTaches } from "@/composants/Vitrine";
@@ -40,7 +39,7 @@ export default async function Accueil() {
         <h1><span>Idée ou pas. Zéro code.</span><em>Lance ton SaaS quand même.</em></h1>
         <p className="accroche">On te trouve l&apos;idée, ou tu apportes la tienne. On écrit le prompt qui crée ton app avec l&apos;IA. Et on te montre où sont tes premiers clients.</p>
         <Link className="bouton gros" href="/diagnostic">Créer mon plan <Fleche /></Link>
-        <p className="petit doux">6 questions, puis ton plan à partir de {prixAffiche(prixDe(MOIS)!)} pour 1&nbsp;mois. Renouvelé chaque mois, tu arrêtes en ligne quand tu veux.</p>
+        <p className="petit doux">Tu commences par 6 questions, sans carte bancaire. Ton plan se débloque ensuite, à partir de {prixAffiche(prixDe(MOIS)!)} pour 1&nbsp;mois, renouvelé chaque mois. Tu arrêtes en ligne quand tu veux. <a href="#prix">Voir les 3 prix</a></p>
         <Saisie />
       </section>
 
@@ -52,6 +51,24 @@ export default async function Accueil() {
       <section className="cadre section ecart">
         <div className="titre-centre"><h2>Regarde ce que tu reçois</h2><p>Voici un exemple. Le tien est fait avec tes réponses.</p></div>
         <div className="etroit"><Exemple e={MONTRE} /></div>
+      </section>
+
+      <section className="cadre section ecart" id="prix">
+        <div className="titre-centre"><h2>Un accès complet, trois durées</h2><p>Chaque durée ouvre exactement la même chose. Seul le prix par jour change.</p></div>
+        <ul className="inclus">{contenu(ouvert).map((t) => <li key={t}><Coche />{t}</li>)}</ul>
+        <ul className="grille-prix">{PRIX.map((o) => <li key={o.id} className={o.id === "annuel" ? "phare" : ""}>
+          <h3>{o.nom}{economie(o) > 0 && <mark>−{economie(o)} %</mark>}</h3>
+          <p className="nombre">{prixAffiche(prixDe(o)!)}</p>
+          <small>débités en une fois, soit {prixAffiche(parJour(o))} par jour</small>
+          <small>Renouvelé {o.mois === 1 ? "chaque mois" : `tous les ${o.mois} mois`}</small>
+        </li>)}</ul>
+        <p className="petit doux centre-texte">Le paiement passe par Stripe. Le renouvellement se fait au même prix, jusqu&apos;à ce que tu l&apos;arrêtes en ligne. Tu gardes l&apos;accès jusqu&apos;à la fin de la période payée. Réductions calculées par rapport au prix mensuel. {MENTION_TVA}.</p>
+        <p className="centre-texte"><Link className="bouton gros" href="/diagnostic">Créer mon plan <Fleche /></Link></p>
+      </section>
+
+      <section className="cadre section ecart">
+        <div className="titre-centre"><h2>L&apos;outil, tel que tu l&apos;ouvres</h2><p>De vraies captures de l&apos;espace membre, remplies avec une idée d&apos;exemple.</p></div>
+        <ul className="ecrans" tabIndex={0} aria-label="Captures de l'espace membre">{ECRANS.map(([f, t, alt]) => <li key={f}><Image src={`/ecrans/${f}.webp`} alt={alt} width={780} height={1380} sizes="(max-width: 760px) 78vw, 320px" /><h3>{t}</h3></li>)}</ul>
       </section>
 
       <section className="cadre section ecart">
@@ -72,25 +89,6 @@ export default async function Accueil() {
         <div className="titre-centre"><h2>Plus jamais « je poste quoi aujourd&apos;hui ? »</h2><p>{STRATEGIES.length} stratégies prêtes. Ton plan en choisit une, les autres attendent.</p></div>
         <Nuage taches={STRATEGIES.map((s) => s.titre)} />
         <p className="centre-texte"><Link href="/strategies">Voir les {STRATEGIES.length} stratégies</Link></p>
-      </section>
-
-      <section className="cadre section ecart">
-        <div className="titre-centre"><h2>L&apos;outil, tel que tu l&apos;ouvres</h2><p>De vraies captures de l&apos;espace membre, remplies avec une idée d&apos;exemple.</p></div>
-        <ul className="ecrans" tabIndex={0} aria-label="Captures de l'espace membre">{ECRANS.map(([f, t, alt]) => <li key={f}><Image src={`/ecrans/${f}.webp`} alt={alt} width={780} height={1380} sizes="(max-width: 760px) 78vw, 320px" /><h3>{t}</h3></li>)}</ul>
-      </section>
-
-      <section className="cadre section ecart" id="prix">
-        <div className="titre-centre"><h2>Un accès complet, trois durées</h2><p>Chaque durée ouvre exactement la même chose. Seul le prix par jour change.</p></div>
-        <ul className="inclus">{contenu(ouvert).map((t) => <li key={t}><Coche />{t}</li>)}</ul>
-        <ul className="grille-prix">{PRIX.map((o) => <li key={o.id} className={o.id === "annuel" ? "phare" : ""}>
-          <h3>{o.nom}{economie(o) > 0 && <mark>−{economie(o)} %</mark>}</h3>
-          <p className="nombre">{prixAffiche(prixDe(o)!)}</p>
-          <small>débités en une fois, soit {prixAffiche(parJour(o))} par jour</small>
-          <small>Renouvelé {o.mois === 1 ? "chaque mois" : `tous les ${o.mois} mois`}</small>
-        </li>)}</ul>
-        <p className="petit doux centre-texte">Le renouvellement se fait au même prix, jusqu&apos;à ce que tu l&apos;arrêtes en ligne. Tu gardes l&apos;accès jusqu&apos;à la fin de la période payée. Réductions calculées par rapport au prix mensuel. {MENTION_TVA}.</p>
-        <p className="petit doux centre-texte">Le paiement passe par Stripe. Une question avant de payer ? Écris à <Contact />.</p>
-        <p className="centre-texte"><Link className="bouton gros" href="/diagnostic">Créer mon plan <Fleche /></Link></p>
       </section>
 
       <section className="cadre section ecart questions">

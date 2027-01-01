@@ -49,7 +49,7 @@ export function SceneChiffres() {
   const [ref, n] = useBoucle(11, 420, 10);
   const k = Math.min(7, n), y = (v: number) => 62 - (v / 305) * 54;
   return <div className="apercu" ref={ref} aria-hidden="true"><div className="compteurs"><span>Visites<b className="nombre">{VISITES[k]}</b></span><span>Ventes<b className="nombre">{VENTES[k]}</b></span><span>Revenu<b className="nombre">{VENTES[k] * 19} €</b></span></div>
-    <svg viewBox="0 0 224 70"><polyline points={VISITES.slice(0, k + 1).map((v, i) => `${i * 31 + 3},${y(v)}`).join(" ")} fill="none" stroke="#4b8dff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /><circle cx={k * 31 + 3} cy={y(VISITES[k])} r="5" fill="#fff" stroke="#2b74ff" strokeWidth="3" /></svg><small>Exemple</small></div>;
+    <svg viewBox="0 0 224 70"><polyline points={VISITES.slice(0, k + 1).map((v, i) => `${i * 31 + 3},${y(v)}`).join(" ")} fill="none" stroke="#4b8dff" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" /><circle cx={k * 31 + 3} cy={y(VISITES[k])} r="5" fill="#fff" stroke="#2b74ff" strokeWidth="3" /></svg><small>Chiffres fictifs, pour illustrer</small></div>;
 }
 
 export function Nuage({ taches }: { taches: string[] }) {
