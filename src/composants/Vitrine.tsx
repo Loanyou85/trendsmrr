@@ -24,7 +24,7 @@ const PAUSE = 26, TOTAL = TAILLES.reduce((a, b) => a + b + PAUSE, 0);
 
 /** Les questions que tout le monde se pose, tapées en direct. */
 export function Saisie() {
-  const [ref, n] = useBoucle(TOTAL, 48);
+  const [ref, n] = useBoucle(TOTAL, 48, TAILLES[0]);
   let q = 0, reste = n;
   while (reste >= TAILLES[q] + PAUSE) { reste -= TAILLES[q] + PAUSE; q++; }
   return <div className="ecran-saisie" ref={ref} role="img" aria-label={QUESTIONS.map((x) => `${x[0]}${x[1]} ?`).join(" ")}>

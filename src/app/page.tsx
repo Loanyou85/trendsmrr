@@ -49,7 +49,7 @@ export default async function Accueil() {
       </section>
 
       <section className="cadre section ecart">
-        <div className="titre-centre"><h2>Regarde ce que tu reçois</h2><p>Voici un exemple. Le tien est fait avec tes réponses.</p></div>
+        <div className="titre-centre"><h2>Regarde ce que tu reçois</h2><p>Voici un exemple. Le tien est fait avec tes réponses, et il s&apos;ouvre après le paiement.</p></div>
         <div className="etroit"><Exemple e={MONTRE} /></div>
       </section>
 
@@ -59,6 +59,7 @@ export default async function Accueil() {
         <ul className="grille-prix">{PRIX.map((o) => <li key={o.id} className={o.id === "annuel" ? "phare" : ""}>
           <h3>{o.nom}{economie(o) > 0 && <mark>−{economie(o)} %</mark>}</h3>
           <p className="nombre">{prixAffiche(prixDe(o)!)}</p>
+          {o.id === "annuel" && <strong className="conseil">Le prix par jour le plus bas</strong>}
           <small>débités en une fois, soit {prixAffiche(parJour(o))} par jour</small>
           <small>Renouvelé {o.mois === 1 ? "chaque mois" : `tous les ${o.mois} mois`}</small>
         </li>)}</ul>
@@ -68,7 +69,7 @@ export default async function Accueil() {
 
       <section className="cadre section ecart">
         <div className="titre-centre"><h2>L&apos;outil, tel que tu l&apos;ouvres</h2><p>De vraies captures de l&apos;espace membre, remplies avec une idée d&apos;exemple.</p></div>
-        <ul className="ecrans" tabIndex={0} aria-label="Captures de l'espace membre">{ECRANS.map(([f, t, alt]) => <li key={f}><Image src={`/ecrans/${f}.webp`} alt={alt} width={780} height={1380} sizes="(max-width: 760px) 78vw, 320px" /><h3>{t}</h3></li>)}</ul>
+        <ul className="ecrans" tabIndex={0} aria-label="Captures de l'espace membre">{ECRANS.map(([f, t, alt]) => <li key={f}><Image src={`/ecrans/${f}.webp`} alt={alt} width={780} height={1380} sizes="(max-width: 760px) 86vw, 320px" /><h3>{t}</h3></li>)}</ul>
       </section>
 
       <section className="cadre section ecart">
