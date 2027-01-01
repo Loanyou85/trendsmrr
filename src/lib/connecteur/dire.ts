@@ -1,12 +1,13 @@
 import { clientsPour, euros, prixAffiche, recommander, seuilDePerte, type Projet } from "../calculs.ts";
 import { cahier, CHANTIER, etapeChantier } from "../chantier.ts";
 import { ideePerso, ideeRetenue, ideesPour, PERSO, type Idee } from "../idees.ts";
+import { forfait, ouvre, type Niveau } from "../offres.ts";
 import { PALIERS } from "../paliers.ts";
 import { clientsDe, HEURES, PASSIONS, STYLES, type Choix } from "../projet.ts";
 import { STRATEGIES, type Strategie } from "../strategies.ts";
 
 /** Ce que la base dit du membre. */
-export type Etat = { abonne: boolean; projet?: Projet | null; faites?: string[]; releves?: { mois: string; mrr: number; clients: number }[] };
+export type Etat = { abonne: boolean; offre?: Niveau; autres?: { id: string; nom: string }[]; projet?: Projet | null; faites?: string[]; releves?: { mois: string; mrr: number; clients: number }[] };
 export const TACHES = PALIERS.flatMap((p) => p.taches);
 const SITE = "https://www.trendsmrr.com";
 
@@ -17,9 +18,24 @@ Façon de faire :
 - Pose les questions une par une, avec les choix proposés. Si tu as un outil de question à choix, sers-t'en. Ne redemande pas ce qu'elle a déjà dit.
 - Ensuite, fais le travail toi-même avec les outils et les connecteurs que tu as. Elle n'a rien à copier.
 - Demande son accord avant ce qui engage de l'argent, publie en son nom ou efface quelque chose.
+- Certains outils demandent l'offre Pro ou Max. Si l'un d'eux répond qu'il n'est pas compris, dis-le une fois, puis continue.
 - Si elle vise un revenu précis, prends-le comme objectif et montre le nombre de clients que ça représente. Ne promets jamais un revenu.`;
 
-export const FERME = `L'accès TrendsMRR de cette personne n'est pas actif. Dis-lui qu'elle peut l'ouvrir ici : ${SITE}/tarifs. Ensuite, elle n'a rien à rebrancher.`;
+/** Le connecteur est branché, mais rien n'est payé : aucun outil ne donne quoi que ce soit. */
+export const FERME = `TrendsMRR est bien branché. Il reste une étape : cette personne n'a pas encore d'offre active, et aucun outil TrendsMRR ne répond sans offre.
+Dis-lui que le branchement est fait, puis présente les trois offres, une ligne chacune, avec le prix et le lien :
+- ${forfait("starter").nom}, ${prixAffiche(forfait("starter").mois)} par mois : créer un SaaS. L'idée, la construction guidée, la mise en ligne. ${SITE}/tarifs?offre=starter
+- ${forfait("pro").nom}, ${prixAffiche(forfait("pro").mois)} par mois : aussi trouver des clients. 3 SaaS, l'action du jour avec le message prêt, les stratégies, le suivi des chiffres. ${SITE}/tarifs?offre=pro
+- ${forfait("max").nom}, ${prixAffiche(forfait("max").mois)} par mois : vendre en grand. SaaS illimités, l'analyse des SaaS qui lui ressemblent et de leurs TikTok, 30 jours de vidéos à tourner, ses pages, ses relances, son bilan. ${SITE}/tarifs?offre=max
+Conseille-en une d'après ce qu'elle t'a dit, et explique pourquoi en une phrase. Elle veut créer son SaaS : ${forfait("starter").nom}. Elle veut aussi trouver ses clients : ${forfait("pro").nom}. Elle veut plusieurs SaaS, ou vendre avec TikTok : ${forfait("max").nom}. Elle pourra changer d'offre plus tard, depuis son compte.
+Donne les prix tels quels : l'abonnement se renouvelle chaque mois et s'arrête en ligne. À l'année, elle paie dix mois. Ne promets aucun revenu et n'insiste pas.
+Reste court. La prochaine étape, c'est d'ouvrir la page de l'offre conseillée : termine par ce lien, seul sur sa ligne, et dis-lui qu'après le paiement elle revient ici et t'écrit « c'est bon ». Tu rappelles alors « commencer », sans rien rebrancher.`;
+/** L'offre en cours ne comprend pas cet outil. */
+export const verrou = (n: Niveau) => `Cet outil est dans l'offre ${forfait(n).nom} de TrendsMRR (${prixAffiche(forfait(n).mois)} par mois). L'offre actuelle de la personne ne le comprend pas. Dis-le-lui simplement, et donne-lui ce lien si elle veut changer d'offre : ${SITE}/app/compte. Puis continue avec ce que son offre comprend.`;
+export const LIMITE = (o: Niveau) => o === "starter" ? `L'offre Starter comprend 1 SaaS. Pour en mener un autre en parallèle, il faut l'offre Pro (3 SaaS) ou Max (illimités) : ${SITE}/app/compte. Sinon, la personne peut remplacer son idée actuelle avec « choisir_idee » ou « ecrire_mon_idee », mais la construction repart de zéro : demande-lui avant.` : `L'offre Pro comprend 3 SaaS, et ils sont tous pris. La personne peut en supprimer un dans son espace (${SITE}/app), ou passer à l'offre Max, sans limite : ${SITE}/app/compte.`;
+export const mesSaas = (e: Etat) => { const p = e.projet, i = p && choisie(p, e.faites ?? []) ? ideeRetenue(p) : undefined, l = e.autres ?? []; return `SaaS ouvert : ${i ? `« ${i.nom} »` : "aucun pour l'instant"}.
+${l.length ? `Mis de côté :\n${l.map((x) => `- « ${x.nom} » (id : ${x.id})`).join("\n")}\nPour en rouvrir un, appelle « ouvrir_saas » avec son id. Celui qui est ouvert sera rangé avec tout son avancement.` : "Aucun autre SaaS mis de côté."}
+Pour en commencer un de plus : « nouveau_saas ».`; };
 
 const choix = (l: Choix) => l.map((c) => `  - ${c.v} : ${c.t}`).join("\n");
 export const questions = () => `Cette personne n'a pas encore de plan. Pose-lui ces cinq questions, une par une, puis appelle « trouver_idees ».
@@ -62,10 +78,10 @@ ${ideesDe(p).map(uneIdee).join("\n\n")}
 ${chemin(p, ideesDe(p)[0])}`;
 
 const avancee = (faites: string[]) => `${CHANTIER.filter((e) => faites.includes(e.id)).length} étapes de construction sur ${CHANTIER.length}`;
-export function etapeEnCours(p: Projet, faites: string[]) {
+export function etapeEnCours(p: Projet, faites: string[], o: Niveau = "pro") {
   const i = ideeRetenue(p), e = etapeChantier(faites);
   if (!i) return ideesProposees(p);
-  if (!e) return `La construction de « ${i.nom} » est terminée. Passe aux clients avec « quoi_faire_aujourdhui ».`;
+  if (!e) return `La construction de « ${i.nom} » est terminée. ${ouvre(o, "max") ? "Propose « controle_avant_lancement », puis « analyser_concurrents » pour préparer le contenu." : ouvre(o, "pro") ? "Passe aux clients avec « quoi_faire_aujourdhui »." : `La suite, trouver des clients, est dans l'offre Pro : ${SITE}/app/compte. Dis-le une fois, et reste disponible pour améliorer le SaaS.`}`;
   return `# ${i.nom}, étape ${CHANTIER.indexOf(e) + 1} sur ${CHANTIER.length} : ${e.titre}
 Dis à la personne, en une phrase, ce que tu vas faire. Puis fais-le.
 ${e.fait.map((x) => `- ${x}`).join("\n")}
@@ -78,8 +94,8 @@ CAHIER DU PROJET (il vaut pour toutes les étapes, ne le montre pas en entier : 
 
 ${cahier(i, p.profil)}`;
 }
-export function reprise(p: Projet, faites: string[]) {
-  const i = ideeRetenue(p)!, e = etapeChantier(faites), t = tachesDuMoment(faites).taches[0];
+export function reprise(p: Projet, faites: string[], o: Niveau = "pro") {
+  const i = ideeRetenue(p)!, e = etapeChantier(faites), t = ouvre(o, "pro") ? tachesDuMoment(faites).taches[0] : undefined;
   return `La personne a déjà un projet : « ${i.nom} », pour ${i.cible}. ${avancee(faites)}.
 ${chemin(p, i)}
 ${e ? `Prochaine étape de construction : ${e.titre}. Appelle « construire_mon_saas » pour la faire.` : "La construction est terminée."}

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ORDRE, ORIGINES, TUNNEL } from "@/lib/mesures";
-import { OFFRES } from "@/lib/tarifs";
+import { FORFAITS } from "@/lib/offres";
 
 export type M = { visites: number; telephone: number; payer: number; etapes: Record<string, number>; arrets: Record<string, number>; sources: { source: string; visites: number; inscrits: number; clics: number; payes: number }[] };
 export const PERIODES = [[1, "24 heures"], [7, "7 jours"], [30, "30 jours"], [90, "90 jours"]] as const;
@@ -35,7 +35,7 @@ export function Mesures({ m, jours }: { m: M; jours: number }) {
       <section className="bloc"><h2>Inscriptions par page</h2><div className="defile-x"><table><thead><tr><th scope="col">Où</th><th scope="col">E-mail demandé</th><th scope="col">Code envoyé</th><th scope="col">Inscrits</th></tr></thead><tbody>
         {Object.entries(ORIGINES).map(([o, t]) => <tr key={o}><td>{t}</td><td>{n(vu(`email:${o}`))}</td><td>{n(vu(`code:${o}`))}</td><td>{n(vu(`inscrit:${o}`))}</td></tr>)}</tbody></table></div>
         <p className="petit doux">Visites avec un code refusé : {n(vu("echec:code"))}. Avec un envoi raté : {n(vu("echec:envoi"))}.</p></section>
-      <section className="bloc"><h2>Page de carte, par offre</h2><table><thead><tr><th scope="col">Offre</th><th scope="col">Ouvertures</th></tr></thead><tbody>{OFFRES.map((o) => <tr key={o.id}><td>{o.nom}</td><td>{n(vu(`payer:${o.id}`))}</td></tr>)}</tbody></table>
+      <section className="bloc"><h2>Page de carte, par offre</h2><table><thead><tr><th scope="col">Offre</th><th scope="col">Ouvertures</th></tr></thead><tbody>{FORFAITS.flatMap((o) => [[o.id, `${o.nom}, par mois`], [`${o.id}-an`, `${o.nom}, par an`]]).map(([k, t]) => <tr key={k}><td>{t}</td><td>{n(vu(`payer:${k}`))}</td></tr>)}</tbody></table>
         <p className="petit doux">Le nombre de paiements compte les personnes revenues sur le site après avoir payé. Le montant exact est dans Stripe.</p></section>
     </div>
     <section className="bloc"><h2>D&apos;où viennent les visites</h2>

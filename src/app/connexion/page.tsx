@@ -11,5 +11,5 @@ export default async function P({ searchParams }: { searchParams: Promise<{ suit
   const { suite } = await searchParams;
   const vers = suiteAdmise(suite, SUITES) ?? "/app";
   if (await membre()) redirect(vers);
-  return <Tunnel><div className="colonne"><div className="pile"><h1>Entre ton e-mail</h1><p>Pas de mot de passe. On t&apos;envoie un code par e-mail, et ton compte se crée tout seul la première fois.</p></div><Connexion suite={vers} origine={vers === "/tarifs" ? "offres" : "connexion"} /></div></Tunnel>;
+  return <Tunnel><div className="colonne"><div className="pile"><h1>Entre ton e-mail</h1><p>Pas de mot de passe. On t&apos;envoie un code par e-mail, et ton compte se crée tout seul la première fois.</p></div><Connexion suite={vers} origine={vers.startsWith("/oauth/") ? "claude" : vers === "/tarifs" ? "offres" : "connexion"} /></div></Tunnel>;
 }

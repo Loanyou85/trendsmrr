@@ -10,7 +10,7 @@ const admin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE
 const stripe = new Stripe("sk_non_utilisee", { httpClient: Stripe.createFetchHttpClient() });
 const crypto = Stripe.createSubtleCryptoProvider();
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const PACKS = [200, 450, 1000];
+const PACKS = [200, 450, 1000], OFFRES = ["starter", "pro", "max"];
 
 async function appeler(fn: string, args: Record<string, unknown>) {
   const { error } = await admin.rpc(fn, args);
@@ -38,6 +38,8 @@ Deno.serve(async (req) => {
   try {
     if (evt.type.startsWith("customer.subscription.")) {
       const ligne = o.items?.data?.[0];
+      // Le prix dit quelle offre est payée, même après un changement d'offre sur la page Stripe.
+      const offre = ligne?.price?.metadata?.offre;
       const fin = ligne?.current_period_end ?? o.current_period_end ?? null;
       await appeler("stripe_abonnement", {
         p_id: o.id,
@@ -48,6 +50,7 @@ Deno.serve(async (req) => {
         p_fin: fin ? new Date(fin * 1000).toISOString() : null,
         p_resiliation: Boolean(o.cancel_at_period_end || o.cancel_at),
         p_evenement: new Date(evt.created * 1000).toISOString(),
+        p_offre: OFFRES.includes(offre) ? offre : null,
       });
     } else if (evt.type === "checkout.session.completed" || evt.type === "checkout.session.async_payment_succeeded") {
       const user = UUID.test(o.client_reference_id ?? "") ? o.client_reference_id : null;

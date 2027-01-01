@@ -1,18 +1,5 @@
-/**
- * Prix payés par le client, en euros. Le vendeur ne facture pas de TVA. Règle : tarif public de FirstMRR moins 1 €.
- * `reference` = montant relevé chez FirstMRR. Tant qu'il vaut null, l'offre n'est pas en vente
- * et le site l'indique : on n'affiche jamais un prix supposé.
- * `lien` = lien de paiement Stripe (public par nature).
- */
-export type Offre = { id: "annuel" | "trimestre" | "mensuel"; nom: string; periode: string; reference: number | null; mois: number; lien: string | null };
 const ECART = 1;
-
-// Références relevées le 23/12/2026 sur l'écran d'abonnement de FirstMRR.
-export const OFFRES: Offre[] = [
-  { id: "annuel", nom: "12 mois", periode: "par an", reference: 69.99, mois: 12, lien: "https://buy.stripe.com/fZu6oH9TpdXg0MY6CT53O02" },
-  { id: "trimestre", nom: "3 mois", periode: "tous les 3 mois", reference: 29.99, mois: 3, lien: "https://buy.stripe.com/28E28r5D94mGgLWbXd53O01" },
-  { id: "mensuel", nom: "1 mois", periode: "par mois", reference: 17.99, mois: 1, lien: "https://buy.stripe.com/9B6cN51mT4mG0MYaT953O00" },
-];
+/** Messages du coach. `reference` : le montant relevé chez le concurrent, à baisser de ECART. Pas encore en vente. */
 export const RECHARGES: { credits: 200 | 450 | 1000; reference: number; lien: string | null }[] = [
   { credits: 200, reference: 10, lien: null },
   { credits: 450, reference: 20, lien: null },
@@ -36,8 +23,3 @@ export function lienPaiement(lien: string, userId: string, email: string) {
   return u.toString();
 }
 
-const JOURS = { annuel: 365, trimestre: 365 / 4, mensuel: 365 / 12 };
-/** Prix ramené au jour, arrondi au centime supérieur pour ne jamais afficher moins que le coût réel. */
-export const parJour = (o: Offre) => Math.ceil((prixDe(o)! / JOURS[o.id]) * 100) / 100;
-/** Réduction réelle, en %, face au même nombre de mois payés au prix mensuel. */
-export const economie = (o: Offre) => Math.floor((1 - prixDe(o)! / (prixDe(OFFRES.find((x) => x.mois === 1)!)! * o.mois)) * 100);

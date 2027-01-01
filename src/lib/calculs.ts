@@ -24,7 +24,7 @@ export function seuilDePerte(ancien: number, nouveau: number): number {
 
 export type Projet = {
   offre: string; cible: string; etape: Etape; prix: number; clients: number; heures: number; canal: Canal;
-  frein?: Frein; objectif?: number; idee?: string | null; profil?: (Reponses & { mienne?: Mienne }) | null;
+  frein?: Frein; objectif?: number; idee?: string | null; profil?: (Reponses & { mienne?: Mienne }) | null; etude?: unknown;
 };
 export type Frein = "monde" | "ventes" | "prix" | "departs";
 const FAMILLE_DU_FREIN: Record<Frein, Famille> = { monde: "Trouver", ventes: "Convertir", prix: "Tarifer", departs: "Garder" };

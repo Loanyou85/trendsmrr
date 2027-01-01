@@ -1,17 +1,18 @@
 import type { ReactNode } from "react";
 import { ADRESSE_MCP } from "@/lib/site";
+import { PHRASE } from "@/lib/site";
 import { MaPhrase } from "./Branchement";
 import { Copier } from "./Copier";
 
 const Lien = ({ href, children }: { href: string; children: ReactNode }) => <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
 const CONNECTEURS = "https://claude.ai/customize/connectors";
-/** Brancher TrendsMRR, clic par clic. */
-export function Guide() {
+/** Brancher TrendsMRR, clic par clic. Un visiteur crée son compte en chemin. */
+export function Guide({ visiteur }: { visiteur?: boolean }) {
   return <ol className="guide">
     <li><h3>Ouvre les connecteurs de Claude</h3><p>C&apos;est plus simple depuis un ordinateur. Connecte-toi à ton compte Claude si on te le demande.</p><div><a className="bouton" href={CONNECTEURS} target="_blank" rel="noopener noreferrer">Ouvrir les connecteurs</a></div></li>
     <li><h3>Ajoute TrendsMRR</h3><p>Clique sur « Ajouter » (« + Add »), puis « Ajouter un connecteur personnalisé » (« Add custom connector »). Colle cette adresse, puis clique sur « Continuer » et « Ajouter ».</p><div className="adresse"><code>{ADRESSE_MCP}</code><Copier texte={ADRESSE_MCP} libelle="Copier l'adresse" /></div></li>
-    <li><h3>Clique sur « Connecter »</h3><p>Une page TrendsMRR s&apos;ouvre. Clique sur « Autoriser », et c&apos;est branché.</p></li>
-    <li><h3>Écris ta première phrase</h3><p>Dans une nouvelle conversation, vérifie que TrendsMRR est activé avec le bouton « + », puis « Connecteurs ».</p><MaPhrase /></li>
+    <li><h3>Clique sur « Connecter »</h3><p>Une page TrendsMRR s&apos;ouvre. {visiteur && "Entre ton e-mail, recopie le code reçu : ton compte est créé. "}Clique sur « Autoriser », et c&apos;est branché.</p></li>
+    <li><h3>Écris ta première phrase</h3><p>Dans une nouvelle conversation, vérifie que TrendsMRR est activé avec le bouton « + », puis « Connecteurs ».</p>{visiteur ? <><p className="modele">{PHRASE}</p><Copier texte={PHRASE} libelle="Copier la phrase" /><p>Claude te présente les offres, tu choisis la tienne, et il commence.</p></> : <MaPhrase />}</li>
   </ol>;
 }
 /** Les outils dont Claude se sert pour construire et mettre en ligne. */

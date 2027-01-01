@@ -1,13 +1,14 @@
 /** Tout le chemin, de l'arrivée au paiement. L'ordre décide où une visite s'est arrêtée. */
 export const TUNNEL: { groupe: string; etapes: [string, string][] }[] = [
   { groupe: "Arrivée", etapes: [["page:/", "Page d'accueil"]] },
+  { groupe: "Connecteur", etapes: [["page:/brancher", "Guide pour brancher Claude"], ["email:claude", "E-mail demandé par Claude"], ["autoriser", "Écran « Autoriser Claude »"]] },
   { groupe: "Paiement", etapes: [["offres", "Écran des prix, sans compte"], ["offres:compte", "Écran des prix, connecté"], ["email:offres", "E-mail demandé avant de payer"], ["payer", "Page de carte Stripe ouverte"], ["paye", "Paiement réussi"]] },
-  { groupe: "Connecteur", etapes: [["branche", "Claude branché"]] },
+  { groupe: "Client", etapes: [["branche", "Claude branché et offre active"]] },
 ];
 export const ORDRE = TUNNEL.flatMap((g) => g.etapes.map(([e]) => e));
 
 /** D'où vient une inscription. */
-export const ORIGINES = { offres: "Au moment de payer", connexion: "Page de connexion" } as const;
+export const ORIGINES = { claude: "En branchant Claude", offres: "Au moment de payer", connexion: "Page de connexion" } as const;
 export type Origine = keyof typeof ORIGINES;
 
 export const ETAPE_VALIDE = /^[a-z]+(:[a-z0-9/_-]{1,80})?$/;

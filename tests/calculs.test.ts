@@ -8,7 +8,7 @@ import { IDEE_EXEMPLE } from "../src/lib/exemple.ts";
 import { CLIENTS, clientsDe, OUTILS, PASSIONS, STYLES, validerMienne, validerReponses } from "../src/lib/projet.ts";
 import { PALIERS } from "../src/lib/paliers.ts";
 import { ETAPE_VALIDE, ORDRE, sourceDe } from "../src/lib/mesures.ts";
-import { economie, OFFRES, parJour, prixDe, RECHARGES, lienPaiement, enVente } from "../src/lib/tarifs.ts";
+import { RECHARGES, lienPaiement, enVente, prixDe } from "../src/lib/tarifs.ts";
 
 test("simulation : sans départ ni hausse, le MRR s'additionne", () => {
   const m = simuler({ prix: 10, nouveaux: 3, depart: 0, hausse: 0 });
@@ -41,11 +41,8 @@ test("contenu : identifiants uniques et renvois valides", () => {
   assert.equal(new Set(taches.map((t) => t.id)).size, taches.length);
   for (const t of taches) if (t.strategie) assert.ok(slugs.includes(t.strategie), t.strategie);
 });
-test("tarifs : un euro sous la référence, rien en vente sans prix ni lien", () => {
+test("recharges : un euro sous la référence, rien en vente sans prix ni lien", () => {
   assert.deepEqual(RECHARGES.map(prixDe), [9, 19, 39]);
-  assert.deepEqual(OFFRES.map(prixDe), [68.99, 28.99, 16.99]);
-  assert.deepEqual(OFFRES.map(parJour), [0.19, 0.32, 0.56]);
-  assert.deepEqual(OFFRES.map(economie), [66, 43, 0]);
   assert.equal(prixDe({ reference: null }), null);
   assert.equal(enVente({ reference: null, lien: "https://x" }), false);
   assert.match(lienPaiement("https://buy.stripe.com/a", "id-1", "a+b@c.fr"), /client_reference_id=id-1&prefilled_email=a%2Bb%40c.fr/);

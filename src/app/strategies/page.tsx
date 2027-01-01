@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Page } from "@/composants/Cadre";
 import { Registre } from "@/composants/Registre";
 import { membre } from "@/lib/membre";
+import { ouvre } from "@/lib/offres";
 import { STRATEGIES, type Famille } from "@/lib/strategies";
 
 export const metadata: Metadata = { title: "Stratégies marketing", description: "Vingt stratégies marketing en cinq actions, avec le temps à prévoir et un message à copier." };
@@ -14,7 +15,7 @@ export default async function Strategies({ searchParams }: { searchParams: Promi
   return (
     <Page connecte={Boolean(moi)}>
       <div className="cadre section ecart">
-        <div className="pile"><h1>Les stratégies</h1><p>{moi?.abonne ? "Tout est ouvert avec ton accès." : "Les actions et les messages à copier s'ouvrent avec l'abonnement."}</p></div>
+        <div className="pile"><h1>Les stratégies</h1><p>{ouvre(moi?.offre, "pro") ? "Tout est ouvert avec ton offre." : "Branche TrendsMRR, et Claude les applique à ton SaaS avec toi."}</p></div>
         <nav className="filtres" aria-label="Filtrer par objectif">
           <Link href="/strategies" aria-current={active ? undefined : "true"}>Toutes</Link>
           {FAMILLES.map((f) => <Link key={f} href={`/strategies?famille=${f}`} aria-current={active === f ? "true" : undefined}>{f}</Link>)}

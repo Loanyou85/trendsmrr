@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Tunnel } from "@/composants/Cadre";
+import { Noter } from "@/composants/Mesure";
 import { Coche } from "@/composants/Icones";
 import { adresseRetour, lireDemande, nomDuRetour } from "@/lib/connecteur/oauth";
 import { origine } from "@/lib/connecteur/origine";
@@ -19,7 +20,7 @@ async function repondre(q: Record<string, string>, form: FormData) {
   if (form.get("choix") !== "oui") redirect(adresseRetour(retour, { error: "access_denied", state: etat, iss: origine() }));
   const { data, error } = await (await supabaseServeur()).rpc("connecteur_autoriser", { p_client: client, p_retour: retour, p_defi: defi, p_nom: nomDuRetour(retour) });
   if (error) throw new Error(error.message);
-  if (!data) redirect("/tarifs");
+  if (!data) redirect("/connexion");
   redirect(adresseRetour(retour, { code: data as string, state: etat, iss: origine() }));
 }
 
@@ -33,10 +34,9 @@ export default async function Autoriser({ searchParams }: { searchParams: Promis
   const moi = await membre();
   if (!moi) redirect(`/connexion?suite=${encodeURIComponent(`/oauth/autoriser?${new URLSearchParams(champs)}`)}`);
   const nom = nomDuRetour(r.d.retour);
-  if (!moi.abonne) return <Tunnel><div className="colonne"><div className="pile"><h1>Ton accès n&apos;est pas encore ouvert</h1><p>Le connecteur marche avec un abonnement TrendsMRR. Une fois ouvert, reviens dans Claude et clique à nouveau sur « Connecter ».</p></div><Link className="bouton large" href="/tarifs">Débloquer TrendsMRR</Link><p className="petit doux">Connecté avec {moi.email}</p></div></Tunnel>;
   return <Tunnel><div className="colonne">
-    <div className="pile"><h1>Brancher TrendsMRR à {nom} ?</h1><p>Avec le compte {moi.email}.</p></div>
-    <ul className="inclus bloc">{["Lire ton projet, tes étapes et tes chiffres TrendsMRR", "Enregistrer tes réponses, ton idée et ton avancement", "Lire la méthode et les stratégies de ton abonnement"].map((t) => <li key={t}><Coche />{t}</li>)}</ul>
+    <div className="pile"><h1>Brancher TrendsMRR à {nom} ?</h1><p>Avec le compte {moi.email}.{!moi.offre && " Claude te proposera ensuite de choisir ton offre."}</p></div><Noter etape="autoriser" />
+    <ul className="inclus bloc">{["Lire ton projet, tes étapes et tes chiffres TrendsMRR", "Enregistrer tes réponses, ton idée et ton avancement", "Lire la méthode et les stratégies de ton offre"].map((t) => <li key={t}><Coche />{t}</li>)}</ul>
     <p className="petit doux">Rien d&apos;autre : ni ta carte, ni ton mot de passe, ni tes autres comptes. Autorise seulement si tu viens de cliquer sur « Connecter » dans {nom}. Tu peux couper l&apos;accès depuis ton espace.</p>
     <form action={repondre.bind(null, champs)} className="pile"><button className="bouton large" name="choix" value="oui">Autoriser</button><button className="bouton clair large" name="choix" value="non">Refuser</button></form>
   </div></Tunnel>;

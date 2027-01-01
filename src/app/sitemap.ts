@@ -2,5 +2,5 @@ import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/site";
 import { STRATEGIES } from "@/lib/strategies";
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ["", "/tarifs", "/strategies", ...STRATEGIES.map((s) => `/strategies/${s.slug}`)].map((p) => ({ url: SITE + p }));
+  return ["", "/brancher", "/strategies", ...STRATEGIES.map((s) => `/strategies/${s.slug}`)].map((p) => ({ url: SITE + p }));
 }
