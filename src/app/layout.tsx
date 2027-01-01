@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Figtree } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { Pages } from "@/composants/Mesure";
 import { SITE } from "@/lib/site";
 import "./globals.css";
 
-const texte = Figtree({ subsets: ["latin"], variable: "--texte", display: "swap" });
+const texte = Inter({ subsets: ["latin"], variable: "--texte", display: "swap" });
+const titre = Plus_Jakarta_Sans({ subsets: ["latin"], weight: "800", variable: "--titre", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE),
@@ -15,5 +16,5 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export default function Racine({ children }: { children: React.ReactNode }) {
-  return <html lang="fr" className={texte.variable}><body>{children}<Pages /></body></html>;
+  return <html lang="fr" className={`${texte.variable} ${titre.variable}`}><body>{children}<Pages /></body></html>;
 }
